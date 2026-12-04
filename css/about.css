@@ -1350,10 +1350,15 @@ input {
 
   background:
     linear-gradient(
-      135deg,
-      #0b1830,
-      #142d49
-    );
+      90deg,
+      rgba(7,16,29,0.78),
+      rgba(7,20,36,0.52)
+    ),
+    url("tswc-images/about-cta-plan-your%20visit-section.jpeg");
+
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 
   color: white;
 }
