@@ -300,7 +300,7 @@
             <div class="pv-footer">
               <button type="button" class="pv-button pv-button-secondary" id="pvBack">Back</button>
               <button type="button" class="pv-button pv-button-primary" id="pvNext">Continue <span>→</span></button>
-              <button type="submit" class="pv-button pv-button-primary" id="pvSubmit" style="display:none">Submit Registration <span>↗</span></button>
+              <button type="submit" class="pv-button pv-button-primary" id="pvSubmit" style="display:none">Let's Make It Happen <span>↗</span></button>
             </div>
           </form>
 
@@ -331,7 +331,7 @@
               </div>
               <div>
                 <span>Welcome Team</span>
-                <strong>Looks forward to receiving you</strong>
+                <strong>Our team looks forward to meeting you</strong>
               </div>
             </div>
 
@@ -386,7 +386,6 @@
       }
     });
 
-    // Remove field error styling as the visitor corrects an input.
     document.getElementById("pvForm").addEventListener("input", function (event) {
       clearFieldError(event.target);
     });
@@ -496,7 +495,7 @@
 
     form.reset();
 
-    document.getElementById("pvForm").style.display = "block";
+    form.style.display = "block";
     document.querySelector(".pv-progress").style.display = "grid";
     document.querySelector(".pv-header").style.display = "block";
 
@@ -579,6 +578,7 @@
     if (!field) return;
 
     var wrapper = field.closest(".pv-field");
+
     if (wrapper) {
       wrapper.classList.remove("pv-invalid");
 
@@ -636,7 +636,6 @@
     );
 
     fields.forEach(function (field) {
-      // Validate each radio group once, rather than once per radio.
       if (field.type === "radio") {
         if (processedRadioGroups[field.name]) return;
 
@@ -823,7 +822,7 @@
 
     isSubmitting = true;
     submit.disabled = true;
-    submit.textContent = "Submitting…";
+    submit.innerHTML = 'Sending your details… <span>↗</span>';
 
     var controller = new AbortController();
 
@@ -889,7 +888,7 @@
           ? "The registration took too long. Please try again. If you continue to experience this problem, contact the church."
           : (error.message || "Please check your connection and try again.");
 
-        errorBox.textContent = "We couldn't save your registration. " + message;
+        errorBox.textContent = "We couldn't save your details. " + message;
         errorBox.classList.add("pv-show");
       })
       .finally(function () {
@@ -897,14 +896,13 @@
 
         isSubmitting = false;
         submit.disabled = false;
-        submit.innerHTML = 'Submit Registration <span>↗</span>';
+        submit.innerHTML = "Let's Make It Happen <span>↗</span>";
       });
   }
 
   function showSuccess(payload) {
     var firstName = payload.fullName.trim().split(/\s+/)[0] || "Friend";
 
-    // Personalised greeting. textContent prevents HTML injection.
     document.getElementById("pvSuccessTitle").textContent =
       "Hi " + firstName + ", we're expecting you!";
 
@@ -939,7 +937,6 @@
 
     hasSubmittedSuccessfully = true;
 
-    // Move focus to the confirmation heading for keyboard users.
     document.getElementById("pvSuccessTitle").setAttribute("tabindex", "-1");
     document.getElementById("pvSuccessTitle").focus();
   }
