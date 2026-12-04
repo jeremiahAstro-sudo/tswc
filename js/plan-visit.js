@@ -2,7 +2,7 @@
   "use strict";
 
   // Insert the deployed Google Apps Script web app /exec URL here.
-  var PLAN_VISIT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxKzKaZtjrFHiQQo7WgL8t_E_zHFXAbyAbyedxrbP9W8hvwlQShr9bnhQURjeLIjLPl/exec";
+  var PLAN_VISIT_ENDPOINT = "https://script.google.com/macros/s/AKfycby6aoSBHJmJtlziK33JMb3FKcOivXTAG7p4qu2jcE812Wv18Ts5z6YFAd9wp5i4LKDS/exec";
 
   var stepNames = ["Personal", "Visit", "Family", "More Details", "Consent"];
   var currentStep = 0;
@@ -338,20 +338,50 @@
     submit.disabled = true;
     submit.innerHTML = "Submitting…";
 
+    var controller = new AbortController();
+    var timeoutId = window.setTimeout(function () { controller.abort(); }, 30000);
+
     fetch(PLAN_VISIT_ENDPOINT, {
       method: "POST",
+      mode: "cors",
+      redirect: "follow",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: controller.signal
     }).then(function (response) {
-      if (!response.ok) throw new Error("The server could not process the registration.");
-      return response.json();
+      return response.text().then(function (text) {
+        if (response.status === 401 || response.status === 403) {
+          throw new Error("The Google Apps Script endpoint is not allowing public submissions. The deployment must be set to Anyone.");
+        }
+        if (!response.ok) {
+          throw new Error("The server returned HTTP " + response.status + ".");
+        }
+
+        var result;
+        try { result = JSON.parse(text); }
+        catch (parseError) {
+          if (/accounts\.google\.com|sign.?in/i.test(text)) {
+            throw new Error("The endpoint redirected to Google sign-in. Redeploy it with Who has access set to Anyone.");
+          }
+          throw new Error("The server did not return a readable confirmation.");
+        }
+
+        if (!result || result.success !== true) {
+          throw new Error(result && result.message ? result.message : "Submission was not saved.");
+        }
+        return result;
+      });
     }).then(function (result) {
-      if (!result.success) throw new Error(result.message || "Submission was not saved.");
       showSuccess(payload);
+      document.getElementById("pvSubmissionId").value = result.submissionId || document.getElementById("pvSubmissionId").value;
     }).catch(function (error) {
-      errorBox.textContent = "We couldn't save your registration. Please check your connection and try again. " + (error.message || "");
+      var message = error && error.name === "AbortError"
+        ? "The registration took too long. Please try again."
+        : (error.message || "Please check your connection and try again.");
+      errorBox.textContent = "We couldn't save your registration. " + message;
       errorBox.classList.add("pv-show");
     }).finally(function () {
+      window.clearTimeout(timeoutId);
       isSubmitting = false;
       submit.disabled = false;
       submit.innerHTML = 'Submit Registration <span>↗</span>';

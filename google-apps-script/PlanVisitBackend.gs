@@ -7,6 +7,10 @@
 
 var SHEET_NAME = "Church Visitors";
 
+function doGet() {
+  return jsonResponse(true, "Plan Your Visit backend is reachable.");
+}
+
 var HEADERS = [
   "Submission ID",
   "Submission Date",
@@ -136,8 +140,22 @@ function doPost(e) {
 }
 
 function getOrCreateSheet() {
-  var spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
-  if (!spreadsheet) throw new Error("Please attach this script to the Google Spreadsheet.");
+  var spreadsheet = null;
+
+  try {
+    spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  } catch (ignored) {}
+
+  if (!spreadsheet) {
+    var configuredId = PropertiesService.getScriptProperties().getProperty("VISITOR_SPREADSHEET_ID");
+    if (configuredId) {
+      spreadsheet = SpreadsheetApp.openById(configuredId);
+    }
+  }
+
+  if (!spreadsheet) {
+    throw new Error("Please bind this script to the visitor spreadsheet or set the VISITOR_SPREADSHEET_ID script property.");
+  }
 
   var sheet = spreadsheet.getSheetByName(SHEET_NAME);
   if (!sheet) sheet = spreadsheet.insertSheet(SHEET_NAME);
