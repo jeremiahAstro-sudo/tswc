@@ -2,7 +2,7 @@
   "use strict";
 
   // Insert the deployed Google Apps Script web app /exec URL here.
-  var PLAN_VISIT_ENDPOINT = "https://script.google.com/macros/s/AKfycbzOxmODvSpZh9pm_D1oqJliBJFtiuxIKHyP9-X2Wqhq57eynirOsI3S0ZYekboRNnSA/exec";
+  var PLAN_VISIT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxKzKaZtjrFHiQQo7WgL8t_E_zHFXAbyAbyedxrbP9W8hvwlQShr9bnhQURjeLIjLPl/exec";
 
   var stepNames = ["Personal", "Visit", "Family", "More Details", "Consent"];
   var currentStep = 0;
