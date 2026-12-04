@@ -1113,10 +1113,16 @@ input {
 
   background:
     linear-gradient(
-      135deg,
-      #0b1830,
-      #142d49
-    );
+      90deg,
+      rgba(7,16,29,0.88),
+      rgba(7,20,36,0.58) 55%,
+      rgba(7,20,36,0.42)
+    ),
+    url("../tswc-images/sermons-cta.jpeg");
+
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 
   color: white;
 }
