@@ -2,8 +2,7 @@
 (function () {
   "use strict";
 
-  // Existing deployed Google Apps Script endpoint — unchanged.
-  var PLAN_VISIT_ENDPOINT = "https://script.google.com/macros/s/AKfycby6aoSBHJmJtlziK33JMb3FKcOivXTAG7p4qu2jcE812Wv18Ts5z6YFAd9wp5i4LKDS/exec";
+  var PLAN_VISIT_ENDPOINT = window.TSWC_API_URL || "";
 
   var stepNames = ["Personal", "Visit", "Family", "More Details", "Consent"];
   var currentStep = 0;
@@ -774,7 +773,7 @@
 
     if (!PLAN_VISIT_ENDPOINT) {
       errorBox.textContent =
-        "Submission is not connected yet. Please insert the deployed Google Apps Script endpoint URL in js/plan-visit.js.";
+        "Submission is not connected yet. Please configure the deployed Google Apps Script endpoint in js/api.js.";
 
       errorBox.classList.add("pv-show");
       return;

@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/index.css">
   <link rel="stylesheet" href="css/plan-visit.css">
+  <link rel="stylesheet" href="css/content.css">
 </head>
 <body>
 
@@ -385,6 +386,53 @@
 
   </main>
 
+</section>
+
+<section class="content-section daily-verse-section" aria-labelledby="dailyVerseHeading">
+  <div class="content-container">
+    <div class="daily-verse-layout">
+      <div>
+        <p class="content-eyebrow">A moment in the Word</p>
+        <h2 id="dailyVerseHeading">Verse of the Day</h2>
+        <p id="dailyVerseDate" class="daily-verse-date"></p>
+        <p id="dailyVerseStatus" class="content-status" role="status" aria-live="polite">Loading today's verse…</p>
+        <div id="dailyVerseContent" hidden>
+          <p id="dailyVerseReference" class="daily-verse-reference"></p>
+          <blockquote id="dailyVerseText" class="daily-verse-text"></blockquote>
+          <p id="dailyVerseMessage" class="daily-verse-message"></p>
+          <div class="daily-verse-actions" id="dailyVerseActions" hidden>
+            <button type="button" class="content-button" id="dailyVerseCopy">Copy verse</button>
+            <button type="button" class="content-button content-button-secondary" id="dailyVerseShare">Share to WhatsApp</button>
+          </div>
+        </div>
+      </div>
+      <aside class="daily-verse-reflection" id="dailyVerseReflectionPanel" hidden>
+        <h3>Reflection</h3>
+        <div id="dailyVerseReflection" class="devotional-prose"></div>
+        <h3>Prayer point</h3>
+        <div id="dailyVersePrayer" class="devotional-prose"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="content-section devotional-preview" aria-labelledby="devotionalPreviewHeading">
+  <div class="content-container">
+    <div>
+      <p class="content-eyebrow">Grow in the Word</p>
+      <h2 id="devotionalPreviewHeading">Today's devotional</h2>
+      <p id="homeDevotionalStatus" class="content-status" role="status" aria-live="polite">Loading today's devotional…</p>
+      <article id="homeDevotionalPreview" hidden>
+        <h3 id="homeDevotionalTitle"></h3>
+        <p id="homeDevotionalDate"></p>
+        <div id="homeDevotionalExcerpt" class="devotional-prose"></div>
+      </article>
+    </div>
+    <div>
+      <a id="homeDevotionalLink" class="content-button content-button-secondary" href="devotional.html">Read today's devotional</a>
+      <a class="content-text-link" href="devotional-archive.html">Browse the archive</a>
+    </div>
+  </div>
 </section>
 
   <!-- Chapters 01 and 02 -->
@@ -1961,7 +2009,12 @@
   <!-- Header behavior and Viddler embed -->
 <script src="https://viddler.com/embed/viddler-view.js"></script>
 
+  <script src="js/api.js"></script>
+  <script src="js/content-utils.js"></script>
   <script src="js/plan-visit.js"></script>
+  <script src="js/daily-verse.js"></script>
+  <script src="js/home-devotional.js"></script>
+  <script src="js/notifications.js"></script>
 <script src="js/index.js"></script>
 
   <!-- Chapter behavior -->

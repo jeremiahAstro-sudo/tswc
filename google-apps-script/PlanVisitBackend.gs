@@ -7,7 +7,9 @@
 
 var SHEET_NAME = "Church Visitors";
 
-function doGet() {
+function doGet(e) {
+  var action = e && e.parameter ? String(e.parameter.action || "") : "";
+  if (action) return handleContentRequest_(action, e.parameter);
   return jsonResponse(true, "Plan Your Visit backend is reachable.");
 }
 

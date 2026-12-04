@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search and read previous devotionals from The Still Waters Church.">
+  <title>Devotional Archive | The Still Waters Church</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/content.css">
+</head>
+<body class="content-page">
+  <header class="content-site-header">
+    <div class="content-site-header-inner">
+      <a class="content-brand" href="index.html">The Still Waters Church</a>
+      <nav class="content-site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="devotional.html">Today's devotional</a>
+        <a href="devotional-archive.html" aria-current="page">Devotional archive</a>
+      </nav>
+    </div>
+  </header>
+  <main class="content-page-main">
+    <header class="content-page-heading">
+      <p class="content-eyebrow">The Still Waters Church</p>
+      <h1>Devotional archive</h1>
+    </header>
+    <div class="archive-controls" role="search">
+      <input id="archiveSearch" type="search" aria-label="Search devotionals" placeholder="Search by title or keyword">
+      <input id="archiveMonth" type="month" aria-label="Filter by month">
+      <input id="archiveYear" type="number" min="1900" max="2100" inputmode="numeric" aria-label="Filter by year" placeholder="Year">
+    </div>
+    <p id="archiveStatus" class="content-status" role="status" aria-live="polite">Loading devotionals…</p>
+    <div id="devotionalArchiveList" class="archive-list"></div>
+    <nav id="archivePagination" class="archive-pagination" aria-label="Archive pages"></nav>
+  </main>
+  <footer class="content-page-footer">
+    <a href="index.html">The Still Waters Church</a>
+  </footer>
+  <script src="js/api.js"></script>
+  <script src="js/content-utils.js"></script>
+  <script src="js/devotional-archive.js"></script>
+  <script src="js/notifications.js"></script>
+</body>
+</html>
