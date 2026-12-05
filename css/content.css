@@ -149,8 +149,8 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-top: clamp(28px, 3vw, 40px);
-  padding-bottom: clamp(28px, 3vw, 40px);
+  padding-top: 20px;
+  padding-bottom: 20px;
   background:
     radial-gradient(
       circle at 8% 12%,
@@ -192,8 +192,8 @@
 
 .daily-verse-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(270px, .75fr);
-  gap: clamp(22px, 3.5vw, 42px);
+  grid-template-columns: minmax(0, 1.8fr) minmax(250px, .75fr);
+  gap: 20px;
   align-items: stretch;
 }
 
@@ -203,14 +203,14 @@
   position: relative;
   display: flex;
   min-width: 0;
-  min-height: 280px;
+  min-height: 0;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
   overflow: hidden;
-  padding: clamp(26px, 3.5vw, 40px);
+  padding: 22px 28px;
   border: 1px solid rgba(255, 255, 255, .08);
-  border-radius: 5px;
+  border-radius: 12px;
   color: #fff;
   background:
     radial-gradient(
@@ -259,7 +259,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 0 0 17px;
+  margin: 0 0 9px;
   color: #8bdcff;
   font-size: .69rem;
   letter-spacing: .19em;
@@ -280,7 +280,7 @@
   margin: 0;
   color: #fff;
   font-family: Fraunces, Georgia, serif;
-  font-size: clamp(2.4rem, 4vw, 3rem);
+  font-size: clamp(2rem, 3vw, 2.5rem);
   font-weight: 400;
   letter-spacing: -.045em;
   line-height: 1.08;
@@ -291,7 +291,7 @@
 .daily-verse-date {
   position: relative;
   z-index: 1;
-  margin: 17px 0 0;
+  margin: 8px 0 0;
   color: rgba(255, 255, 255, .62);
   font-size: .82rem;
   letter-spacing: .035em;
@@ -303,10 +303,10 @@
   position: relative;
   z-index: 1;
   max-width: 430px;
-  margin: 20px 0 0;
-  padding: 10px 13px;
+  margin: 12px 0 0;
+  padding: 8px 11px;
   border: 1px solid rgba(255, 255, 255, .15);
-  border-radius: 3px;
+  border-radius: 8px;
   color: rgba(255, 255, 255, .85);
   background: rgba(255, 255, 255, .07);
   font-size: .9rem;
@@ -323,20 +323,20 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  margin-top: 20px;
+  margin-top: 12px;
 }
 
 .daily-verse-reference {
   display: inline-flex;
   align-items: center;
-  min-height: 31px;
-  margin: 0 0 14px;
-  padding: 6px 12px;
+  min-height: 27px;
+  margin: 0 0 8px;
+  padding: 4px 10px;
   border: 1px solid rgba(139, 220, 255, .32);
-  border-radius: 2px;
+  border-radius: 999px;
   color: #8bdcff;
   background: rgba(56, 189, 248, .09);
-  font-size: .76rem;
+  font-size: .7rem;
   font-weight: 700;
   letter-spacing: .12em;
   line-height: 1.4;
@@ -349,19 +349,19 @@
   margin: 0;
   color: #fff;
   font-family: Fraunces, Georgia, serif;
-  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
   font-weight: 300;
   letter-spacing: -.025em;
-  line-height: 1.4;
+  line-height: 1.32;
   overflow-wrap: anywhere;
 }
 
 .daily-verse-message {
   max-width: 650px;
-  margin: 16px 0 0;
+  margin: 9px 0 0;
   color: rgba(255, 255, 255, .76);
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: .92rem;
+  line-height: 1.5;
 }
 
 /* Copy and share buttons */
@@ -372,13 +372,13 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 18px;
+  margin-top: 12px;
 }
 
 .daily-verse-actions .content-button {
-  min-height: 42px;
-  padding: 9px 16px;
-  border-radius: 2px;
+  min-height: 38px;
+  padding: 8px 15px;
+  border-radius: 999px;
   font-size: .82rem;
   letter-spacing: .01em;
 }
@@ -418,9 +418,9 @@
   flex-direction: column;
   justify-content: center;
   gap: 0;
-  padding: clamp(23px, 2.8vw, 32px);
+  padding: 20px;
   border: 1px solid rgba(11, 24, 48, .09);
-  border-radius: 5px;
+  border-radius: 12px;
   color: #263444;
   background: #fff;
   box-shadow: 0 16px 45px rgba(11, 24, 48, .055);
@@ -443,7 +443,7 @@
   margin: 0 0 14px;
   color: #0b1830;
   font-family: Fraunces, Georgia, serif;
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   font-weight: 400;
   line-height: 1.25;
 }
@@ -457,20 +457,20 @@
 }
 
 .daily-verse-reflection h3:nth-of-type(2) {
-  margin-top: 24px;
-  padding-top: 18px;
+  margin-top: 16px;
+  padding-top: 12px;
   border-top: 1px solid #e9eef2;
 }
 
 .daily-verse-reflection .devotional-prose {
   color: #596675;
-  font-size: .91rem;
-  line-height: 1.85;
+  font-size: .86rem;
+  line-height: 1.6;
   overflow-wrap: anywhere;
 }
 
 .daily-verse-reflection .devotional-prose p {
-  margin: 0 0 13px;
+  margin: 0 0 9px;
   line-height: inherit;
 }
 
@@ -491,13 +491,13 @@
 
 @media (max-width: 900px) {
   .daily-verse-layout {
-    grid-template-columns: minmax(0, 1.2fr) minmax(230px, .8fr);
+    grid-template-columns: minmax(0, 1.6fr) minmax(230px, .8fr);
     gap: 20px;
   }
 
   .daily-verse-layout > div:first-child {
-    min-height: 270px;
-    padding: 24px;
+    min-height: 0;
+    padding: 20px;
   }
 
   .daily-verse-reflection {
@@ -505,27 +505,27 @@
   }
 
   .daily-verse-text {
-    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-size: clamp(1.3rem, 2.6vw, 1.7rem);
   }
 }
 
 @media (max-width: 700px) {
   .daily-verse-section {
-    padding: 24px 20px;
+    padding: 18px 16px;
   }
 
   .daily-verse-layout {
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    gap: 10px;
   }
 
   .daily-verse-layout > div:first-child {
     min-height: auto;
-    padding: 22px 20px;
+    padding: 18px;
   }
 
   .daily-verse-layout h2#dailyVerseHeading {
-    font-size: clamp(2.25rem, 8vw, 2.8rem);
+    font-size: clamp(2rem, 7vw, 2.5rem);
   }
 
   .daily-verse-date {
@@ -533,22 +533,22 @@
   }
 
   #dailyVerseContent {
-    margin-top: 20px;
+    margin-top: 12px;
   }
 
   .daily-verse-text {
-    font-size: clamp(1.55rem, 6vw, 2rem);
-    line-height: 1.4;
+    font-size: clamp(1.35rem, 5vw, 1.75rem);
+    line-height: 1.35;
   }
 
   .daily-verse-message {
-    margin-top: 15px;
-    font-size: .95rem;
-    line-height: 1.6;
+    margin-top: 9px;
+    font-size: .9rem;
+    line-height: 1.5;
   }
 
   .daily-verse-actions {
-    margin-top: 22px;
+    margin-top: 12px;
   }
 
   .daily-verse-actions .content-button {
@@ -556,7 +556,7 @@
   }
 
   .daily-verse-reflection {
-    padding: 20px;
+    padding: 18px;
   }
 
   .daily-verse-reflection h3 {
@@ -571,7 +571,7 @@
   }
 
   .daily-verse-layout > div:first-child {
-    padding: 20px 18px;
+    padding: 17px 16px;
   }
 
   .daily-verse-actions {
@@ -584,7 +584,7 @@
   }
 
   .daily-verse-reflection {
-    padding: 18px;
+    padding: 16px;
   }
 }
 
