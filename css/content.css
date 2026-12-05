@@ -2820,7 +2820,7 @@
   padding-bottom: clamp(40px, 4.6vw, 58px);
 }
 
-.sw-connect-container {
+.sw-online-container {
   width: min(1040px, calc(100% - 48px));
 }
 
@@ -2946,7 +2946,7 @@
     padding: 34px 0 38px;
   }
 
-  .sw-connect-container {
+  .sw-online-container {
     width: calc(100% - 32px);
   }
 
