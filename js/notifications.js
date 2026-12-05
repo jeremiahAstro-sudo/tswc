@@ -529,8 +529,13 @@
     });
 
     document.addEventListener("click", function (event) {
+      var eventPath = typeof event.composedPath === "function"
+        ? event.composedPath()
+        : [];
+
       if (
         !elements.panel.hidden &&
+        eventPath.indexOf(elements.root) === -1 &&
         !elements.root.contains(event.target)
       ) {
         closePanel(false);
