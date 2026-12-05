@@ -2621,11 +2621,10 @@
   }
 }
 
-/* Stay Connected CTA polish: match the site's standard button corners
-   and give the Watch live action a clear, subtle live-status indicator. */
+/* Match the pill-shaped CTA radius used across the other homepage sections. */
 .sw-online-section .sw-connect-card .sw-online-button,
 .sw-online-section .sw-connect-card .sw-connect-devotional-actions .content-button {
-  border-radius: 8px;
+  border-radius: 999px;
 }
 
 .sw-online-section .sw-connect-card .sw-online-button::before {
