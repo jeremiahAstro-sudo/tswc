@@ -3027,3 +3027,13 @@ body::-webkit-scrollbar {
   letter-spacing: 0.15em;
   text-transform: uppercase;
 }
+
+/* Match the Verse of the Day action text to the "Discover our story" button. */
+.daily-verse-actions .content-button {
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: inherit;
+  font-style: normal;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
