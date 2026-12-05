@@ -13,7 +13,26 @@
   var date = document.getElementById("dailyVerseDate");
   var actions = document.getElementById("dailyVerseActions");
   var reflectionPanel = document.getElementById("dailyVerseReflectionPanel");
+
   var currentVerse = null;
+
+  var scriptureCard = panel.closest(".daily-verse-layout") &&
+    panel.closest(".daily-verse-layout").querySelector(":scope > div:first-child");
+  var desktopPointer = window.matchMedia &&
+    window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 761px) and (prefers-reduced-motion: no-preference)");
+
+  if (scriptureCard && desktopPointer && desktopPointer.matches) {
+    scriptureCard.addEventListener("pointermove", function (event) {
+      var bounds = scriptureCard.getBoundingClientRect();
+      scriptureCard.style.setProperty("--verse-pointer-x", (event.clientX - bounds.left) + "px");
+      scriptureCard.style.setProperty("--verse-pointer-y", (event.clientY - bounds.top) + "px");
+    });
+    scriptureCard.addEventListener("pointerleave", function () {
+      scriptureCard.style.removeProperty("--verse-pointer-x");
+      scriptureCard.style.removeProperty("--verse-pointer-y");
+    });
+  }
+
 
   function showState(text, isError) {
     status.textContent = text;

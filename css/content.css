@@ -1751,3 +1751,1384 @@
     animation: none;
   }
 }
+
+
+/* =========================================================
+   TSWC HOMEPAGE — SECTION RHYTHM & CARD HARMONISATION
+   CSS-only refinement. Keeps all existing markup and logic.
+========================================================= */
+
+/* Give the Verse section enough breathing room to sit naturally
+   between the hero and the Gather chapter. */
+.daily-verse-section {
+  padding: clamp(48px, 5.5vw, 72px) 24px;
+  border-top-color: rgba(11, 24, 48, 0.07);
+}
+
+.daily-verse-layout {
+  gap: clamp(16px, 2.2vw, 26px);
+  align-items: stretch;
+}
+
+.daily-verse-layout > div:first-child {
+  min-height: 100%;
+  padding: clamp(24px, 3vw, 38px);
+  border-radius: 16px;
+}
+
+.daily-verse-reflection {
+  padding: clamp(22px, 2.5vw, 30px);
+  border-radius: 16px;
+}
+
+/* The first chapter now follows the Verse section with a measured,
+   consistent top margin rather than a large visual jump. */
+.sw-chapter-gather {
+  padding-top: clamp(68px, 7vw, 96px);
+}
+
+.sw-chapter-gather .sw-chapter-header,
+.sw-chapter-connect .sw-chapter-header {
+  grid-template-columns: minmax(150px, 0.3fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  margin-bottom: clamp(38px, 4.5vw, 64px);
+}
+
+.sw-chapter-gather .sw-chapter-intro {
+  max-width: 760px;
+}
+
+.sw-chapter-gather .sw-chapter-intro h2 {
+  font-size: clamp(2.2rem, 4.3vw, 4rem);
+  line-height: 1.06;
+}
+
+.sw-chapter-gather .sw-chapter-intro p {
+  max-width: 620px;
+  margin-top: clamp(16px, 2vw, 22px);
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  line-height: 1.7;
+}
+
+/* Worship and devotional are presented as one coordinated feature
+   area while retaining their distinct light/dark identities. */
+.sw-online-section,
+.sw-online-section * {
+  box-sizing: border-box;
+}
+
+.sw-online-section {
+  padding: clamp(64px, 7vw, 92px) 0 clamp(72px, 7.5vw, 100px);
+  border-top: 1px solid rgba(125, 211, 252, 0.12);
+  background: linear-gradient(
+    180deg,
+    #0a1424 0%,
+    #0b1830 30%,
+    #0b1830 100%
+  );
+}
+
+.sw-online-container {
+  width: min(1120px, calc(100% - 48px));
+  max-width: 1120px;
+  padding: 0;
+}
+
+.sw-connect-intro {
+  max-width: 760px;
+  margin: 0 auto clamp(34px, 4.5vw, 52px);
+  text-align: center;
+}
+
+.sw-connect-eyebrow,
+.sw-connect-card-eyebrow {
+  margin: 0 0 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.sw-connect-intro h2 {
+  max-width: 19ch;
+  margin: 0 auto;
+  color: #fff;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.sw-connect-intro > p:last-child {
+  max-width: 620px;
+  margin: 16px auto 0;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.sw-connect-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 28px);
+  align-items: stretch;
+}
+
+.sw-connect-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 310px;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  padding: clamp(28px, 3vw, 40px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 18px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.13);
+}
+
+.sw-connect-card::before {
+  position: absolute;
+  top: 0;
+  left: 30px;
+  width: 64px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: #38bdf8;
+  content: "";
+  pointer-events: none;
+}
+
+.sw-connect-card-eyebrow {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.sw-connect-card-worship {
+  border-color: rgba(125, 211, 252, 0.2);
+  background: linear-gradient(145deg, #173a4b 0%, #102b3c 68%, #0d2235 100%);
+  color: #fff;
+}
+
+.sw-connect-card-devotional {
+  border-color: rgba(11, 24, 48, 0.1);
+  background: linear-gradient(145deg, #fff 0%, #f3f7f8 100%);
+  color: #263444;
+}
+
+.sw-connect-card h3 {
+  max-width: 23ch;
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(1.55rem, 2vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.sw-connect-card-worship h3 {
+  color: #fff;
+}
+
+.sw-connect-card-worship > p:not(.sw-connect-card-eyebrow) {
+  max-width: 43ch;
+  margin: 14px 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.sw-connect-card-devotional .sw-connect-card-eyebrow {
+  color: #0876a7;
+}
+
+.sw-connect-card-devotional h3,
+.sw-connect-card-devotional .sw-connect-devotional-content #homeDevotionalTitle {
+  color: #0b1830;
+}
+
+.sw-connect-devotional-status {
+  max-width: 44ch;
+  margin: 12px 0 0;
+  color: #4b5968;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.sw-connect-devotional-content {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.sw-connect-devotional-content #homeDevotionalTitle {
+  margin: 0;
+}
+
+.sw-connect-devotional-content #homeDevotionalDate {
+  margin: 8px 0 12px;
+  color: #667383;
+  font-size: 0.86rem;
+}
+
+.sw-connect-devotional-content .devotional-prose {
+  color: #4b5968;
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.sw-connect-devotional-content .devotional-prose p {
+  margin: 0;
+  line-height: inherit;
+}
+
+/* Keep all three calls to action visually related and equally usable. */
+.sw-connect-card .sw-online-button,
+.sw-connect-card .sw-connect-devotional-actions .content-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border: 1px solid #38bdf8;
+  border-radius: 999px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.sw-connect-card .sw-online-button {
+  gap: 10px;
+  margin-top: auto;
+  align-self: flex-start;
+  color: #0b1830;
+  background: #38bdf8;
+}
+
+.sw-connect-card .sw-online-button:hover,
+.sw-connect-card .sw-online-button:focus-visible {
+  border-color: #fff;
+  color: #0b1830;
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.sw-connect-card .sw-online-arrow {
+  font-size: 16px;
+}
+
+.sw-connect-devotional-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 26px;
+}
+
+.sw-connect-card .sw-connect-devotional-actions .content-button {
+  color: #0b1830;
+  background: #38bdf8;
+}
+
+.sw-connect-card .sw-connect-devotional-actions .content-button:hover,
+.sw-connect-card .sw-connect-devotional-actions .content-button:focus-visible {
+  border-color: #0b1830;
+  color: #fff;
+  background: #0b1830;
+  transform: translateY(-1px);
+}
+
+.sw-connect-card .sw-connect-devotional-actions .content-button-secondary {
+  border-color: rgba(11, 24, 48, 0.22);
+  color: #0b1830;
+  background: transparent;
+}
+
+.sw-connect-card .sw-connect-devotional-actions .content-button-secondary:hover,
+.sw-connect-card .sw-connect-devotional-actions .content-button-secondary:focus-visible {
+  border-color: #0b1830;
+  color: #fff;
+  background: #0b1830;
+}
+
+.sw-connect-card .sw-online-button:focus-visible,
+.sw-connect-card .sw-connect-devotional-actions a:focus-visible {
+  outline: 3px solid #7dd3fc;
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .sw-chapter-gather .sw-chapter-header,
+  .sw-chapter-connect .sw-chapter-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .sw-chapter-gather .sw-chapter-header {
+    margin-bottom: 42px;
+  }
+}
+
+@media (max-width: 760px) {
+  .sw-online-section {
+    padding: 54px 0 62px;
+  }
+
+  .sw-online-container {
+    width: calc(100% - 40px);
+  }
+
+  .sw-connect-intro {
+    margin-bottom: 30px;
+  }
+
+  .sw-connect-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .sw-connect-card {
+    min-height: 0;
+    padding: 28px;
+  }
+
+  .sw-connect-card .sw-online-button {
+    margin-top: 26px;
+  }
+
+  .sw-connect-devotional-actions {
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .daily-verse-section {
+    padding: 36px 16px 40px;
+  }
+
+  .daily-verse-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .daily-verse-layout > div:first-child {
+    min-height: 0;
+    padding: 24px 22px;
+  }
+
+  .daily-verse-reflection {
+    padding: 22px;
+  }
+
+  .sw-chapter-gather {
+    padding-top: 72px;
+  }
+
+  .sw-chapter-gather .sw-chapter-header,
+  .sw-chapter-connect .sw-chapter-header {
+    gap: 18px;
+    margin-bottom: 38px;
+  }
+
+  .sw-chapter-gather .sw-chapter-intro h2 {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+}
+
+@media (max-width: 420px) {
+  .daily-verse-section {
+    padding: 32px 16px 36px;
+  }
+
+  .daily-verse-layout > div:first-child {
+    padding: 22px 18px;
+  }
+
+  .daily-verse-reflection {
+    padding: 19px;
+  }
+
+  .sw-chapter-gather {
+    padding-top: 64px;
+  }
+
+  .sw-online-container {
+    width: calc(100% - 32px);
+  }
+
+  .sw-connect-intro h2 {
+    font-size: clamp(1.85rem, 8vw, 2.35rem);
+  }
+
+  .sw-connect-card {
+    padding: 24px 22px;
+  }
+
+  .sw-connect-devotional-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sw-connect-card .sw-connect-devotional-actions .content-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-connect-card .sw-online-button,
+  .sw-connect-card .sw-connect-devotional-actions .content-button {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   STAY CONNECTED — EDITORIAL FEATURE REDESIGN
+   Scoped to the homepage worship/devotional feature only.
+   Existing markup, links and dynamic content hooks are preserved.
+========================================================= */
+
+.sw-online-section,
+.sw-online-section * {
+  box-sizing: border-box;
+}
+
+.sw-online-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(76px, 8vw, 112px) 0 clamp(82px, 8vw, 116px);
+  border-top: 1px solid rgba(125, 211, 252, 0.16);
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(56, 189, 248, 0.13), transparent 34%),
+    radial-gradient(ellipse at 88% 82%, rgba(56, 189, 248, 0.08), transparent 32%),
+    linear-gradient(135deg, #081426 0%, #0b1b32 52%, #10263a 100%);
+}
+
+.sw-online-section::before,
+.sw-online-section::after {
+  position: absolute;
+  z-index: -1;
+  display: block;
+  border: 1px solid rgba(125, 211, 252, 0.12);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.sw-online-section::before {
+  top: -190px;
+  right: -115px;
+  width: 430px;
+  height: 430px;
+}
+
+.sw-online-section::after {
+  right: -55px;
+  bottom: -255px;
+  width: 520px;
+  height: 520px;
+}
+
+.sw-online-container {
+  position: relative;
+  z-index: 1;
+  width: min(1160px, calc(100% - 64px));
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.sw-connect-intro {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto clamp(38px, 5vw, 58px);
+  text-align: center;
+}
+
+.sw-connect-intro::after {
+  display: block;
+  width: 54px;
+  height: 2px;
+  margin: 23px auto 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #67c7f3, transparent);
+  content: "";
+}
+
+.sw-connect-eyebrow,
+.sw-connect-card-eyebrow {
+  margin: 0 0 14px;
+  color: #8bd8fa;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.sw-connect-intro h2 {
+  max-width: 20ch;
+  margin: 0 auto;
+  color: #fff;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(2.15rem, 4vw, 3.35rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.sw-connect-intro > p:last-child {
+  max-width: 600px;
+  margin: 18px auto 0;
+  color: rgba(239, 246, 252, 0.76);
+  font-size: 0.98rem;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.sw-connect-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.6vw, 32px);
+  align-items: stretch;
+}
+
+.sw-connect-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 340px;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  padding: clamp(30px, 3.4vw, 46px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.18);
+  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.sw-connect-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.24);
+}
+
+.sw-connect-card::before {
+  position: absolute;
+  top: 0;
+  left: 38px;
+  width: 58px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: #67c7f3;
+  content: "";
+  pointer-events: none;
+}
+
+.sw-connect-card-worship {
+  border-color: rgba(125, 211, 252, 0.22);
+  background:
+    radial-gradient(circle at 92% 12%, rgba(103, 199, 243, 0.18), transparent 35%),
+    linear-gradient(145deg, #183e50 0%, #123044 54%, #0d2237 100%);
+  color: #fff;
+}
+
+.sw-connect-card-worship::after {
+  position: absolute;
+  right: -46px;
+  bottom: -82px;
+  width: 230px;
+  height: 230px;
+  border: 1px solid rgba(150, 220, 250, 0.15);
+  border-radius: 50%;
+  box-shadow: 0 0 0 22px rgba(150, 220, 250, 0.035), 0 0 0 46px rgba(150, 220, 250, 0.025);
+  content: "";
+  pointer-events: none;
+}
+
+.sw-connect-card-devotional {
+  border-color: rgba(11, 24, 48, 0.1);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.12), transparent 34%),
+    linear-gradient(145deg, #fff 0%, #f5f8f8 100%);
+  color: #263444;
+}
+
+.sw-connect-card-eyebrow {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 18px;
+}
+
+.sw-connect-card-worship .sw-connect-card-eyebrow {
+  color: #9adfff;
+}
+
+.sw-connect-card-devotional .sw-connect-card-eyebrow {
+  color: #0876a7;
+}
+
+.sw-connect-card h3 {
+  position: relative;
+  z-index: 1;
+  max-width: 22ch;
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(1.7rem, 2.25vw, 2.15rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.sw-connect-card-worship h3 {
+  color: #fff;
+}
+
+.sw-connect-card-worship > p:not(.sw-connect-card-eyebrow) {
+  position: relative;
+  z-index: 1;
+  max-width: 42ch;
+  margin: 16px 0 0;
+  color: rgba(245, 250, 255, 0.78);
+  font-size: 0.96rem;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.sw-connect-card-devotional h3,
+.sw-connect-card-devotional .sw-connect-devotional-content #homeDevotionalTitle {
+  color: #0b1830;
+}
+
+.sw-connect-devotional-status {
+  position: relative;
+  z-index: 1;
+  max-width: 44ch;
+  margin: 8px 0 0;
+  color: #586779;
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.sw-connect-devotional-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.sw-connect-devotional-content #homeDevotionalDate {
+  margin: 12px 0 0;
+  color: #718096;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.035em;
+  line-height: 1.5;
+}
+
+.sw-connect-devotional-content .devotional-prose {
+  max-width: 48ch;
+  margin-top: 14px;
+  color: #4c5a69;
+  font-size: 0.93rem;
+  line-height: 1.75;
+}
+
+.sw-connect-devotional-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+/* Quiet, refined actions: the card heading remains the visual focus. */
+.sw-connect-card .sw-online-button,
+.sw-connect-card .sw-connect-devotional-actions .content-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 17px;
+  border: 1px solid rgba(103, 199, 243, 0.68);
+  border-radius: 7px;
+  /* Match the refined serif CTA typography used in the homepage's
+     "Your Next Step" section. */
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(17px, 1.55vw, 21px);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.sw-connect-card .sw-online-button {
+  margin-top: auto;
+  color: #0b1830;
+  background: #8bd8fa;
+}
+
+.sw-connect-card .sw-online-button:hover,
+.sw-connect-card .sw-online-button:focus-visible {
+  border-color: #fff;
+  color: #0b1830;
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+.sw-connect-card .sw-online-arrow {
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.sw-connect-card .sw-connect-devotional-actions .content-button {
+  color: #0b1830;
+  background: #8bd8fa;
+}
+
+.sw-connect-card .sw-connect-devotional-actions .content-button:hover,
+.sw-connect-card .sw-connect-devotional-actions .content-button:focus-visible {
+  border-color: #0b1830;
+  color: #fff;
+  background: #0b1830;
+  transform: translateY(-2px);
+}
+
+.sw-connect-card .sw-connect-devotional-actions .content-button-secondary {
+  border-color: rgba(11, 24, 48, 0.2);
+  color: #344457;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.sw-connect-card .sw-connect-devotional-actions .content-button-secondary:hover,
+.sw-connect-card .sw-connect-devotional-actions .content-button-secondary:focus-visible {
+  border-color: #0b1830;
+  color: #fff;
+  background: #0b1830;
+}
+
+.sw-connect-card .sw-online-button:focus-visible,
+.sw-connect-card .sw-connect-devotional-actions a:focus-visible {
+  outline: 3px solid #67c7f3;
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .sw-connect-card {
+    min-height: 330px;
+    padding: 30px;
+  }
+
+  .sw-connect-card h3 {
+    font-size: clamp(1.55rem, 3vw, 1.9rem);
+  }
+}
+
+@media (max-width: 760px) {
+  .sw-online-section {
+    padding: 64px 0 72px;
+  }
+
+  .sw-online-container {
+    width: calc(100% - 40px);
+  }
+
+  .sw-connect-intro {
+    margin-bottom: 34px;
+  }
+
+  .sw-connect-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .sw-connect-card {
+    min-height: 0;
+    padding: 30px;
+  }
+
+  .sw-connect-card .sw-online-button {
+    margin-top: 28px;
+  }
+
+  .sw-connect-devotional-actions {
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sw-online-section {
+    padding: 56px 0 62px;
+  }
+
+  .sw-online-container {
+    width: calc(100% - 32px);
+  }
+
+  .sw-connect-intro h2 {
+    font-size: clamp(1.9rem, 8.5vw, 2.35rem);
+  }
+
+  .sw-connect-intro > p:last-child {
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  .sw-connect-card {
+    padding: 26px 23px;
+    border-radius: 18px;
+  }
+
+  .sw-connect-devotional-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sw-connect-card .sw-connect-devotional-actions .content-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-connect-card,
+  .sw-connect-card .sw-online-button,
+  .sw-connect-card .sw-connect-devotional-actions .content-button {
+    transition: none;
+  }
+
+  .sw-connect-card:hover {
+    transform: none;
+  }
+}
+
+/* Match the pill-shaped CTA radius used across the other homepage sections. */
+.sw-online-section .sw-connect-card .sw-online-button,
+.sw-online-section .sw-connect-card .sw-connect-devotional-actions .content-button {
+  border-radius: 999px;
+}
+
+.sw-online-section .sw-connect-card .sw-online-button::before {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.48);
+  content: "";
+  animation: sw-live-pulse 1.8s ease-out infinite;
+}
+
+@keyframes sw-live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.48);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-online-section .sw-connect-card .sw-online-button::before {
+    animation: none;
+    box-shadow: none;
+  }
+}
+
+
+
+/* =========================================================
+   STAY CONNECTED — COMPACT SPACING AND CTA REFINEMENT
+   Keeps the existing cards, colours, typography and behaviour.
+========================================================= */
+.sw-online-section {
+  padding-top: clamp(48px, 5.5vw, 68px);
+  padding-bottom: clamp(52px, 5.8vw, 72px);
+}
+
+.sw-connect-intro {
+  margin-bottom: clamp(26px, 3vw, 36px);
+}
+
+.sw-connect-intro::after {
+  margin-top: 17px;
+}
+
+.sw-connect-eyebrow {
+  margin-bottom: 10px;
+}
+
+.sw-connect-intro h2 {
+  font-size: clamp(1.95rem, 3.4vw, 2.85rem);
+}
+
+.sw-connect-intro > p:last-child {
+  margin-top: 13px;
+  font-size: .94rem;
+  line-height: 1.65;
+}
+
+.sw-connect-cards {
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.sw-connect-card {
+  min-height: 280px;
+  padding: clamp(24px, 2.7vw, 34px);
+  border-radius: 18px;
+}
+
+.sw-connect-card-eyebrow {
+  margin-bottom: 13px;
+}
+
+.sw-connect-card h3 {
+  font-size: clamp(1.5rem, 2vw, 1.85rem);
+  line-height: 1.18;
+}
+
+.sw-connect-card-worship > p:not(.sw-connect-card-eyebrow) {
+  margin-top: 12px;
+  font-size: .92rem;
+  line-height: 1.65;
+}
+
+.sw-connect-devotional-status {
+  font-size: .91rem;
+  line-height: 1.6;
+}
+
+.sw-connect-devotional-content .devotional-prose {
+  margin-top: 10px;
+  font-size: .9rem;
+  line-height: 1.65;
+}
+
+.sw-connect-devotional-actions {
+  gap: 9px;
+  padding-top: 20px;
+}
+
+/* Smaller pill CTAs, keeping the same serif style and live indicator. */
+.sw-connect-card .sw-online-button,
+.sw-connect-card .sw-connect-devotional-actions .content-button {
+  min-height: 38px;
+  gap: 7px;
+  padding: 7px 14px;
+  font-size: clamp(15px, 1.25vw, 17px);
+  line-height: 1.15;
+}
+
+.sw-connect-card .sw-online-arrow {
+  font-size: .85rem;
+}
+
+@media (max-width: 900px) {
+  .sw-connect-card {
+    min-height: 265px;
+    padding: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .sw-online-section {
+    padding: 44px 0 50px;
+  }
+
+  .sw-connect-intro {
+    margin-bottom: 26px;
+  }
+
+  .sw-connect-cards {
+    gap: 14px;
+  }
+
+  .sw-connect-card {
+    min-height: 0;
+    padding: 24px;
+  }
+
+  .sw-connect-card .sw-online-button {
+    margin-top: 22px;
+  }
+
+  .sw-connect-devotional-actions {
+    padding-top: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sw-online-section {
+    padding: 40px 0 44px;
+  }
+
+  .sw-connect-intro h2 {
+    font-size: clamp(1.8rem, 7.8vw, 2.2rem);
+  }
+
+  .sw-connect-card {
+    padding: 22px 20px;
+    border-radius: 16px;
+  }
+
+  .sw-connect-devotional-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .sw-connect-card .sw-connect-devotional-actions .content-button {
+    width: auto;
+    max-width: 100%;
+  }
+}
+
+
+/* =========================================================
+   STAY CONNECTED — FINAL COMPACT PASS
+   Match CTA typography to the desktop navigation and reduce
+   the overall section footprint without changing its content.
+========================================================= */
+.sw-online-section {
+  padding-top: clamp(38px, 4.4vw, 54px);
+  padding-bottom: clamp(40px, 4.6vw, 58px);
+}
+
+.sw-online-container {
+  width: min(1040px, calc(100% - 48px));
+}
+
+.sw-connect-intro {
+  margin-bottom: clamp(22px, 2.6vw, 30px);
+}
+
+.sw-connect-intro h2 {
+  font-size: clamp(1.8rem, 3.1vw, 2.55rem);
+  line-height: 1.1;
+}
+
+.sw-connect-intro > p:last-child {
+  max-width: 600px;
+  margin-top: 10px;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.sw-connect-cards {
+  max-width: 1000px;
+  margin-right: auto;
+  margin-left: auto;
+  gap: clamp(14px, 1.7vw, 18px);
+}
+
+.sw-connect-card {
+  min-height: 238px;
+  padding: clamp(20px, 2.2vw, 27px);
+  border-radius: 16px;
+}
+
+.sw-connect-card-eyebrow {
+  margin-bottom: 10px;
+  font-size: .66rem;
+}
+
+.sw-connect-card h3 {
+  font-size: clamp(1.4rem, 1.8vw, 1.7rem);
+  line-height: 1.18;
+}
+
+.sw-connect-card-worship > p:not(.sw-connect-card-eyebrow) {
+  margin-top: 10px;
+  font-size: .88rem;
+  line-height: 1.58;
+}
+
+.sw-connect-devotional-status {
+  margin-top: 6px;
+  font-size: .88rem;
+  line-height: 1.55;
+}
+
+.sw-connect-devotional-content .devotional-prose {
+  margin-top: 8px;
+  font-size: .86rem;
+  line-height: 1.55;
+}
+
+.sw-connect-devotional-actions {
+  gap: 8px;
+  padding-top: 16px;
+}
+
+/* Match the homepage navigation: Arial, 12px, medium, uppercase,
+   and the same wide letter spacing. */
+.sw-connect-card .sw-online-button,
+.sw-connect-card .sw-connect-devotional-actions .content-button {
+  min-height: 35px;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: .18em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.sw-connect-card .sw-online-arrow {
+  font-size: .8rem;
+}
+
+@media (max-width: 900px) {
+  .sw-connect-card {
+    min-height: 225px;
+    padding: 22px;
+  }
+}
+
+@media (max-width: 760px) {
+  .sw-online-section {
+    padding: 38px 0 42px;
+  }
+
+  .sw-connect-intro {
+    margin-bottom: 22px;
+  }
+
+  .sw-connect-cards {
+    gap: 13px;
+  }
+
+  .sw-connect-card {
+    min-height: 0;
+    padding: 21px;
+  }
+
+  .sw-connect-card .sw-online-button {
+    margin-top: 18px;
+  }
+
+  .sw-connect-devotional-actions {
+    padding-top: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sw-online-section {
+    padding: 34px 0 38px;
+  }
+
+  .sw-online-container {
+    width: calc(100% - 32px);
+  }
+
+  .sw-connect-intro h2 {
+    font-size: clamp(1.7rem, 7.4vw, 2.05rem);
+  }
+
+  .sw-connect-card {
+    padding: 19px 18px;
+    border-radius: 14px;
+  }
+
+  .sw-connect-devotional-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sw-connect-card .sw-connect-devotional-actions .content-button {
+    width: auto;
+    max-width: 100%;
+  }
+}
+
+/* Keep page scrolling fully functional while hiding the browser scrollbar. */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Desktop-only cursor spotlight for the Stay Connected section. */
+.sw-online-section {
+  --sw-connect-pointer-x: 50%;
+  --sw-connect-pointer-y: 50%;
+}
+
+.sw-online-section .sw-connect-cursor-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--sw-connect-pointer-x) var(--sw-connect-pointer-y),
+    rgba(125, 211, 252, 0.21) 0%,
+    rgba(56, 189, 248, 0.10) 35%,
+    rgba(56, 189, 248, 0.035) 62%,
+    transparent 100%
+  );
+  transition: opacity 280ms ease;
+}
+
+.sw-online-section.sw-connect-spotlight-active .sw-connect-cursor-glow {
+  opacity: 1;
+}
+
+@media (max-width: 760px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .sw-online-section .sw-connect-cursor-glow {
+    display: none;
+  }
+}
+
+/* Match Stay Connected CTA text to the "Discover our story" button. */
+.sw-online-section .sw-connect-card .sw-online-button,
+.sw-online-section .sw-connect-card .sw-connect-devotional-actions .content-button {
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: inherit;
+  font-style: normal;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Match the Verse of the Day action text to the "Discover our story" button. */
+.daily-verse-actions .content-button {
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: inherit;
+  font-style: normal;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+
+
+
+/* VERSE OF THE DAY — desktop pointer interactions */
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .daily-verse-layout > div:first-child {
+    --verse-pointer-x: 50%;
+    --verse-pointer-y: 50%;
+    transition: transform .45s cubic-bezier(.2, .75, .25, 1),
+                box-shadow .45s ease,
+                border-color .35s ease;
+  }
+
+  .daily-verse-layout > div:first-child::after {
+    opacity: .65;
+    transition: opacity .4s ease, transform .65s cubic-bezier(.2, .75, .25, 1);
+  }
+
+  .daily-verse-layout > div:first-child:hover {
+    transform: translateY(-5px);
+    border-color: rgba(139, 220, 255, .32);
+    box-shadow: 0 30px 70px rgba(11, 24, 48, .2),
+                0 0 34px rgba(56, 189, 248, .12);
+  }
+
+  .daily-verse-layout > div:first-child:hover::after {
+    opacity: 1;
+    transform: translate(-8px, -10px) scale(1.04);
+  }
+
+  .daily-verse-layout > div:first-child:hover::before {
+    color: rgba(139, 220, 255, .11);
+    transition: color .4s ease, transform .5s ease;
+    transform: translateY(-5px);
+  }
+
+  .daily-verse-layout > div:first-child .daily-verse-text {
+    transition: color .35s ease, text-shadow .35s ease;
+  }
+
+  .daily-verse-layout > div:first-child:hover .daily-verse-text {
+    color: #f5fcff;
+    text-shadow: 0 0 24px rgba(139, 220, 255, .12);
+  }
+
+  .daily-verse-reflection {
+    transition: transform .45s cubic-bezier(.2, .75, .25, 1),
+                box-shadow .45s ease,
+                border-color .35s ease;
+  }
+
+  .daily-verse-reflection:hover {
+    transform: translateY(-5px);
+    border-color: rgba(56, 189, 248, .28);
+    box-shadow: 0 24px 55px rgba(11, 24, 48, .11);
+  }
+
+  .daily-verse-reflection h3::before {
+    transition: width .35s ease;
+  }
+
+  .daily-verse-reflection:hover h3::before {
+    width: 32px;
+  }
+
+  .daily-verse-actions .content-button {
+    transition: transform .25s ease, box-shadow .25s ease,
+                background-color .25s ease, color .25s ease,
+                border-color .25s ease;
+  }
+
+  .daily-verse-actions .content-button:hover,
+  .daily-verse-actions .content-button:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(56, 189, 248, .18);
+  }
+
+  .daily-verse-actions .daily-verse-share-button:hover .whatsapp-icon {
+    transform: scale(1.08);
+  }
+
+  .daily-verse-share-button .whatsapp-icon {
+    transition: transform .25s ease;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .daily-verse-layout > div:first-child {
+    background:
+      radial-gradient(300px circle at var(--verse-pointer-x, 50%) var(--verse-pointer-y, 50%), rgba(125, 211, 252, .15), transparent 72%),
+      radial-gradient(circle at 100% 0%, rgba(56, 189, 248, .18), transparent 38%),
+      linear-gradient(135deg, #0b1830 0%, #112747 58%, #0b1830 100%);
+  }
+}
