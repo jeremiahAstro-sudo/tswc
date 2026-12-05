@@ -660,7 +660,7 @@
   margin: 0;
   padding: 12px 22px;
   border-bottom: 1px solid #edf0f4;
-  color: #647383;
+  color: #374151;
   font-size: 12px;
 }
 
@@ -668,7 +668,7 @@
   flex-shrink: 0;
   padding: 0;
   border: 0;
-  color: #168ac0;
+  color: #0369a1;
   background: transparent;
   font-size: 11px;
   font-weight: 700;
@@ -763,7 +763,7 @@
 }
 
 .announcement-card.is-read .announcement-title {
-  color: #465568;
+  color: #111827;
 }
 
 /* Urgent card */
@@ -824,19 +824,19 @@
 }
 
 .announcement-pinned {
-  color: #64748b;
+  color: #334155;
   background: #f1f5f9;
 }
 
 .announcement-read-status {
   margin-left: auto;
   padding-right: 0;
-  color: #0284c7;
+  color: #0369a1;
   background: transparent;
 }
 
 .announcement-card.is-read .announcement-read-status {
-  color: #94a3b8;
+  color: #374151;
 }
 
 /* =========================================
@@ -845,7 +845,7 @@
 
 .announcement-card .announcement-title {
   margin: 0 0 8px;
-  color: var(--content-navy);
+  color: #111827;
   font-family: Fraunces, Georgia, serif;
   font-size: 19px;
   font-weight: 600;
@@ -853,7 +853,7 @@
 }
 
 .announcement-description {
-  color: #586779;
+  color: #1f2937;
   font-size: 13px;
   line-height: 1.75;
   overflow-wrap: anywhere;
@@ -869,7 +869,7 @@
 
 .announcement-dates {
   margin: 12px 0 0;
-  color: #8995a3;
+  color: #374151;
   font-size: 11px;
 }
 
@@ -899,7 +899,7 @@
 .announcement-read-button {
   padding: 5px 0;
   border: 0;
-  color: #168ac0;
+  color: #0369a1;
   background: transparent;
   font-size: 11px;
   font-weight: 700;
@@ -912,7 +912,7 @@
 }
 
 .announcement-read-button:disabled {
-  color: #94a3b8;
+  color: #475569;
   cursor: default;
 }
 
@@ -928,7 +928,7 @@
   justify-content: center;
   margin: 0;
   padding: 25px 15px;
-  color: #718096;
+  color: #374151;
   font-size: 13px;
   line-height: 1.7;
   text-align: center;

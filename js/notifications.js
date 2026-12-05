@@ -6,9 +6,11 @@
 
   var readKey = "tswc-read-announcements-v1";
   var toastKey = "tswc-seen-urgent-announcements-v1";
+  var pollIntervalMs = 120000;
 
   var activeAnnouncements = [];
   var read = [];
+  var reportedDuplicateIds = Object.create(null);
   var elements = null;
   var opener = null;
 
@@ -45,6 +47,31 @@
 
   function isRead(item) {
     return read.indexOf(String(item.Announcement_ID)) !== -1;
+  }
+
+  function uniqueAnnouncements(items) {
+    var seenIds = Object.create(null);
+
+    return items.filter(function (item) {
+      if (!item || !item.Announcement_ID) return false;
+
+      var id = String(item.Announcement_ID);
+
+      if (seenIds[id]) {
+        if (!reportedDuplicateIds[id]) {
+          console.warn(
+            "Duplicate church announcement ID returned by the content API:",
+            id
+          );
+          reportedDuplicateIds[id] = true;
+        }
+
+        return false;
+      }
+
+      seenIds[id] = true;
+      return true;
+    });
   }
 
   function addDevotionalLinks() {
@@ -519,52 +546,62 @@
       }
     });
 
-    window.TSWC_API.getSettings()
-      .then(function (settings) {
-        if (!settings.announcementsEnabled) {
-          return [];
-        }
+    var hasLoadedAnnouncements = false;
 
-        return window.TSWC_API.get("getAnnouncements");
-      })
-      .then(function (items) {
-        activeAnnouncements = Array.isArray(items)
-          ? items.filter(function (item) {
-              return item && item.Announcement_ID;
-            })
-          : [];
+    function refreshAnnouncements() {
+      return window.TSWC_API.getSettings()
+        .then(function (settings) {
+          if (!settings.announcementsEnabled) {
+            return [];
+          }
 
-        var activeIds = activeAnnouncements.map(function (item) {
-          return String(item.Announcement_ID);
+          return window.TSWC_API.get("getAnnouncements");
+        })
+        .then(function (items) {
+          activeAnnouncements = Array.isArray(items)
+            ? uniqueAnnouncements(items)
+            : [];
+
+          var activeIds = activeAnnouncements.map(function (item) {
+            return String(item.Announcement_ID);
+          });
+
+          read = read.filter(function (id) {
+            return activeIds.indexOf(id) !== -1;
+          });
+
+          saveIds(readKey, read);
+
+          renderAnnouncements();
+          updateBadge();
+          hasLoadedAnnouncements = true;
+
+          if (elements.panel.hidden) {
+            showUrgentToast(activeAnnouncements);
+          }
+        })
+        .catch(function (error) {
+          if (!hasLoadedAnnouncements) {
+            elements.list.replaceChildren(
+              window.TSWCContent.element(
+                "p",
+                "announcement-empty content-error",
+                "Church updates could not be loaded. Please try again later."
+              )
+            );
+          }
+
+          console.error(
+            "Church announcements could not be loaded:",
+            error
+          );
+        })
+        .finally(function () {
+          window.setTimeout(refreshAnnouncements, pollIntervalMs);
         });
+    }
 
-        read = read.filter(function (id) {
-          return activeIds.indexOf(id) !== -1;
-        });
-
-        saveIds(readKey, read);
-
-        renderAnnouncements();
-        updateBadge();
-
-        if (elements.panel.hidden) {
-          showUrgentToast(activeAnnouncements);
-        }
-      })
-      .catch(function (error) {
-        elements.list.replaceChildren(
-          window.TSWCContent.element(
-            "p",
-            "announcement-empty content-error",
-            "Church updates could not be loaded. Please try again later."
-          )
-        );
-
-        console.error(
-          "Church announcements could not be loaded:",
-          error
-        );
-      });
+    refreshAnnouncements();
   }
 
   if (document.readyState === "loading") {
