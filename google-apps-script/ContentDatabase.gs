@@ -40,6 +40,7 @@ function initializeContentDatabase() {
   }
   addMissingDefaultSettings_(settings);
   settings.setFrozenRows(1);
+  ensureWebsiteVisitorLogsSheet_(true);
   clearContentCache();
   spreadsheet.setSpreadsheetTimeZone(contentTimezone_());
 

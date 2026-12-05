@@ -38,7 +38,10 @@ function archiveExpiredAnnouncements() {
 
 function systemHealthCheck() {
   var spreadsheet = contentSpreadsheet_();
-  var required = Object.keys(TSWC_CONTENT_SHEETS).concat(["Settings"]);
+  var required = Object.keys(TSWC_CONTENT_SHEETS).concat([
+    "Settings",
+    WEBSITE_VISITOR_LOG_SHEET
+  ]);
   var missing = required.filter(function (name) {
     return !spreadsheet.getSheetByName(name);
   });

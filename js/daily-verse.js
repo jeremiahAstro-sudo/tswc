@@ -52,6 +52,12 @@
       return;
     }
     currentVerse = data;
+    if (window.TSWC_ACTIVITY) {
+      window.TSWC_ACTIVITY.track(
+        "verse_of_day_view",
+        data.Verse_ID || data.Bible_Reference || ""
+      );
+    }
     status.hidden = true;
     date.textContent = window.TSWCContent.dateLabel(data.Publish_Date);
     reference.textContent = data.Bible_Reference || "";

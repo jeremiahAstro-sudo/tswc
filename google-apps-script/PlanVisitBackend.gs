@@ -43,6 +43,7 @@ var HEADERS = [
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
+  var data = null;
 
   try {
     lock.waitLock(10000);
@@ -51,7 +52,18 @@ function doPost(e) {
       return jsonResponse(false, "No submission data was received.");
     }
 
-    var data = JSON.parse(e.postData.contents);
+    data = JSON.parse(e.postData.contents);
+
+    if (data && data.action === "logWebsiteActivity") {
+      var recorded = recordWebsiteActivity_(data);
+      return ContentService
+        .createTextOutput(JSON.stringify({
+          success: true,
+          message: "Website activity recorded.",
+          accepted: recorded
+        }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
 
     var required = {
       submissionId: "Submission ID",
@@ -148,7 +160,10 @@ function doPost(e) {
 
     return jsonResponse(true, "Registration saved successfully.", submissionId);
   } catch (error) {
-    return jsonResponse(false, "The registration could not be saved: " + error.message);
+    var message = data && data.action === "logWebsiteActivity"
+      ? "Website activity could not be recorded: " + error.message
+      : "The registration could not be saved: " + error.message;
+    return jsonResponse(false, message);
   } finally {
     try { lock.releaseLock(); } catch (ignored) {}
   }

@@ -901,6 +901,9 @@
 
   function showSuccess(payload) {
     var firstName = payload.fullName.trim().split(/\s+/)[0] || "Friend";
+    if (window.TSWC_ACTIVITY) {
+      window.TSWC_ACTIVITY.track("plan_visit_submitted", "");
+    }
 
     document.getElementById("pvSuccessTitle").textContent =
       "Hi " + firstName + ", we're expecting you!";

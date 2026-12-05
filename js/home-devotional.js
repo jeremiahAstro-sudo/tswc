@@ -13,6 +13,12 @@
       status.textContent = "Today's devotional will be available here when it is published.";
       return;
     }
+    if (window.TSWC_ACTIVITY) {
+      window.TSWC_ACTIVITY.track(
+        "devotional_view",
+        data.Devotional_ID || data.Title || "Homepage devotional preview"
+      );
+    }
     document.getElementById("homeDevotionalTitle").textContent = data.Title || "";
     document.getElementById("homeDevotionalDate").textContent =
       [window.TSWCContent.dateLabel(data.Publish_Date), data.Author].filter(Boolean).join(" · ");

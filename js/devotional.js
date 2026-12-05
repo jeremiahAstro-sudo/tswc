@@ -47,6 +47,12 @@
 
   function show(data) {
     article.replaceChildren();
+    if (window.TSWC_ACTIVITY) {
+      window.TSWC_ACTIVITY.track(
+        "devotional_view",
+        data.Devotional_ID || data.Title || ""
+      );
+    }
 
     var header = make("header", "devotional-article-heading");
     header.appendChild(make("p", "devotional-article-kicker", "Daily Devotional"));

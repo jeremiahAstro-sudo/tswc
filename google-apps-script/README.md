@@ -18,8 +18,9 @@ of its existing Web App deployment.
    spreadsheet property unless intentionally changing where visitor
    registrations are stored.
 3. In the Apps Script editor, run `initializeContentDatabase()` once and approve
-   the requested spreadsheet access. It only creates missing tabs and headers;
-   it does not clear or replace existing rows or unrelated tabs.
+   the requested spreadsheet access. It creates any missing content tabs and
+   the `Website_Visitor_Logs` tab with its analytics headers and formatting; it
+   does not clear or replace existing rows or unrelated tabs.
 4. Keep `Settings.Timezone` set to `Africa/Lagos` and set the Apps Script
    project timezone to `Africa/Lagos` in Project Settings. The initializer
    applies the Settings timezone to the spreadsheet.
@@ -78,3 +79,31 @@ inclusive start/end date range.
 
 The spreadsheet must remain private. Do not put its ID or editor URL in
 frontend code; the ID belongs only in Apps Script Script Properties.
+
+## Anonymous website activity
+
+The shared website activity logger batches page views and selected feature
+interactions and POSTs them to the existing Web App using the
+`logWebsiteActivity` action. It uses the same spreadsheet selected by
+`contentSpreadsheet_()` and creates `Website_Visitor_Logs` automatically if
+needed. `initializeContentDatabase()` can also create and format the tab.
+Existing headers are checked before use; incompatible headers cause an explicit
+error rather than being overwritten.
+
+The analytics tab has these columns, in order:
+
+`Log_ID`, `Session_ID`, `Visitor_ID`, `Visit_Date`, `Visit_Time`, `Timestamp`,
+`Page_Name`, `Page_URL`, `Referrer`, `Activity_Type`, `Activity_Details`,
+`Device_Type`, `Browser`, `Operating_System`, `Screen_Size`, `Language`,
+`Session_Start`, `Session_End`, `Time_On_Page`, `Campaign_Source`.
+
+The browser sends random anonymous IDs, page paths without query strings,
+referrer origins, selected UTM labels, and coarse browser/device metadata. It
+does not send form answers, passwords, private messages, payment details, IP
+addresses, or precise location data. Duplicate event IDs are filtered during
+the Apps Script cache window, and batches are limited to 20 events. The
+website's `privacy.html` describes the analytics and browser storage used.
+
+The new Apps Script files and the `doPost` action branch must be added to the
+existing Apps Script project and deployed as a new version of its existing Web
+App deployment. No second deployment URL or spreadsheet is required.
