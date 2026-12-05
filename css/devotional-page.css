@@ -18,68 +18,49 @@
 .devotional-hero {
   position: relative;
   isolation: isolate;
-  min-height: 430px;
+  min-height: 78vh;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   overflow: hidden;
-  padding: 145px 0 68px;
+  padding: 0;
   color: #fff;
-  background:
-    linear-gradient(90deg, rgba(5, 16, 32, .91) 0%, rgba(7, 22, 42, .78) 48%, rgba(7, 22, 42, .48) 100%),
-    url("../tswc-images/sermons-hero.jpeg") center 48% / cover no-repeat;
+  background: #0b1830;
+}
+
+.devotional-hero::before,
+.devotional-hero::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.devotional-hero::before {
+  z-index: 0;
+  background: url("../tswc-images/sermons-hero.jpeg") center / cover no-repeat;
+  transform: scale(1.03);
+  animation: aboutHeroImage 12s ease-out forwards;
+}
+
+.devotional-hero::after {
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(7, 14, 25, .45),
+    rgba(7, 14, 25, .25) 35%,
+    rgba(7, 14, 25, .82) 100%
+  );
 }
 
 .devotional-hero-inner {
   position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 38px;
+  z-index: 2;
+  width: 100%;
+  padding-top: 160px;
+  padding-bottom: 90px;
 }
 
 .devotional-hero-copy {
-  max-width: 760px;
-}
-
-.devotional-hero-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0 0 21px;
-  color: #8bdcff;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .23em;
-  text-transform: uppercase;
-}
-
-.devotional-hero-eyebrow span {
-  width: 30px;
-  height: 1px;
-  background: #38bdf8;
-}
-
-.devotional-hero h1 {
-  margin: 0;
-  color: #fff;
-  font-family: Fraunces, Georgia, serif;
-  font-size: clamp(3rem, 6.2vw, 5.5rem);
-  font-weight: 300;
-  letter-spacing: -.055em;
-  line-height: 1;
-}
-
-.devotional-hero h1 em {
-  color: #8bdcff;
-  font-weight: 300;
-}
-
-.devotional-hero-description {
-  max-width: 560px;
-  margin: 23px 0 0;
-  color: rgba(255,255,255,.7);
-  font-size: 14px;
-  line-height: 1.8;
+  max-width: 900px;
 }
 
 .devotional-hero-meta {
@@ -87,11 +68,11 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 27px;
-  color: rgba(255,255,255,.68);
+  margin-top: 20px;
+  color: rgba(255, 255, 255, .78);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: .12em;
+  letter-spacing: .18em;
   text-transform: uppercase;
 }
 
@@ -99,8 +80,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #38bdf8;
-  box-shadow: 0 0 0 5px rgba(56,189,248,.12);
+  background: var(--sw-blue);
+  box-shadow: 0 0 0 5px rgba(56, 189, 248, .12);
 }
 
 .devotional-meta-divider {
@@ -110,39 +91,7 @@
 }
 
 .devotional-hero-archive {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 13px;
-  margin-bottom: 2px;
-  padding: 12px 16px;
-  border: 1px solid rgba(255,255,255,.25);
-  border-radius: 999px;
-  color: #fff;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: color .22s ease, background .22s ease, border-color .22s ease, transform .22s ease;
-}
-
-.devotional-hero-archive span {
-  color: #8bdcff;
-  font-size: 15px;
-  transition: transform .22s ease;
-}
-
-.devotional-hero-archive:hover {
-  transform: translateY(-2px);
-  border-color: #8bdcff;
-  color: #0b1830;
-  background: #8bdcff;
-}
-
-.devotional-hero-archive:hover span {
-  color: #0b1830;
-  transform: translate(2px,-2px);
+  margin-top: 30px;
 }
 
 .devotional-reading-area {
@@ -440,32 +389,16 @@
 
 @media (max-width: 760px) {
   .devotional-hero {
-    min-height: 410px;
-    padding: 130px 0 54px;
+    min-height: 75vh;
   }
 
   .devotional-hero-inner {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  .devotional-hero h1 {
-    font-size: clamp(2.9rem, 10.5vw, 4.3rem);
-  }
-
-  .devotional-hero-description {
-    margin-top: 18px;
-    font-size: 13px;
+    padding-top: 150px;
+    padding-bottom: 65px;
   }
 
   .devotional-hero-meta {
-    margin-top: 22px;
     font-size: 9px;
-  }
-
-  .devotional-hero-archive {
-    margin: 0;
   }
 
   .devotional-reading-area {
@@ -478,23 +411,8 @@
 }
 
 @media (max-width: 520px) {
-  .devotional-hero {
-    min-height: 390px;
-    padding: 120px 0 45px;
-  }
-
-  .devotional-hero h1 {
-    font-size: clamp(2.7rem, 12.5vw, 3.7rem);
-  }
-
   .devotional-hero-eyebrow {
-    margin-bottom: 16px;
-    font-size: 9px;
-  }
-
-  .devotional-hero-description {
-    font-size: 12px;
-    line-height: 1.75;
+    margin-bottom: 22px;
   }
 
   .devotional-hero-meta {
