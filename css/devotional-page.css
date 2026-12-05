@@ -25,8 +25,8 @@
   padding: 145px 0 68px;
   color: #fff;
   background:
-    radial-gradient(ellipse at 78% 28%, rgba(56,189,248,.15), transparent 34%),
-    linear-gradient(118deg, #081426 0%, #0b1830 58%, #10243b 100%);
+    linear-gradient(90deg, rgba(5, 16, 32, .91) 0%, rgba(7, 22, 42, .78) 48%, rgba(7, 22, 42, .48) 100%),
+    url("https://images.squarespace-cdn.com/content/v1/5f09d8efc3354d1c75ab4f5a/3661d958-ae90-4955-896b-533b82b983a8/ChatGPT%2BImage%2BFeb%2B2%2C%2B2026%2C%2B02_39_13%2BPM.png") center 54% / cover no-repeat;
 }
 
 .devotional-hero::before {
@@ -501,14 +501,26 @@
   to { transform: rotate(360deg); }
 }
 
-/* The desktop and mobile navigation are alternate versions, never shown together. */
+/* Keep the desktop and mobile navigation mutually exclusive on this page. */
 @media (min-width: 951px) {
-  .devotional-page .desktop-nav { display: flex; }
-  .devotional-page .mobile-nav { display: none !important; }
+  .devotional-page .desktop-nav { display: flex !important; }
+  .devotional-page .mobile-menu { display: none !important; }
+  .devotional-page .mobile-nav {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
 }
 
 @media (max-width: 950px) {
   .devotional-page .desktop-nav { display: none !important; }
+  .devotional-page .mobile-menu { display: inline-flex !important; }
+  .devotional-page .mobile-nav:not(.active) {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
 }
 
 @media (max-width: 760px) {
