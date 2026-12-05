@@ -1,0 +1,1026 @@
+/* =========================================================
+   TSWC DAILY DEVOTIONAL PAGE
+   Uses the shared site header, footer, typography and palette.
+========================================================= */
+
+.devotional-page {
+  --devotional-reading-size: 1.04rem;
+  overflow-x: clip;
+  background: #f7f8f5;
+}
+
+.devotional-page-main {
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.devotional-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 470px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 150px 0 76px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 78% 28%, rgba(56, 189, 248, .17), transparent 34%),
+    radial-gradient(ellipse at 18% 90%, rgba(56, 189, 248, .08), transparent 38%),
+    linear-gradient(118deg, #081426 0%, #0b1830 55%, #10243b 100%);
+}
+
+.devotional-hero::before,
+.devotional-hero::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+}
+
+.devotional-hero::before {
+  inset: 0;
+  opacity: .2;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(90deg, transparent, #000 35%, #000 85%, transparent);
+}
+
+.devotional-hero::after {
+  right: -180px;
+  bottom: -340px;
+  width: 650px;
+  height: 650px;
+  border: 1px solid rgba(125, 211, 252, .13);
+  border-radius: 50%;
+  box-shadow: 0 0 0 42px rgba(125, 211, 252, .025), 0 0 0 84px rgba(125, 211, 252, .02);
+}
+
+.devotional-hero-orb {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+.devotional-hero-orb-one {
+  top: 12%;
+  right: 18%;
+  width: 9px;
+  height: 9px;
+  background: #8bdcff;
+  box-shadow: 0 0 28px 9px rgba(56, 189, 248, .18);
+  animation: devotionalOrbFloat 7s ease-in-out infinite;
+}
+
+.devotional-hero-orb-two {
+  right: 8%;
+  bottom: 22%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255,255,255,.75);
+  box-shadow: 0 0 20px 7px rgba(56, 189, 248, .15);
+  animation: devotionalOrbFloat 9s ease-in-out -2s infinite;
+}
+
+.devotional-hero-inner {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 42px;
+}
+
+.devotional-hero-copy {
+  max-width: 760px;
+}
+
+.devotional-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px;
+  color: #8bdcff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .23em;
+  text-transform: uppercase;
+}
+
+.devotional-hero-eyebrow span {
+  width: 30px;
+  height: 1px;
+  background: #38bdf8;
+}
+
+.devotional-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(3.1rem, 6.5vw, 5.8rem);
+  font-weight: 300;
+  letter-spacing: -.055em;
+  line-height: .99;
+}
+
+.devotional-hero h1 em {
+  color: #8bdcff;
+  font-weight: 300;
+}
+
+.devotional-hero-description {
+  max-width: 570px;
+  margin: 25px 0 0;
+  color: rgba(255,255,255,.7);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.devotional-hero-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+  color: rgba(255,255,255,.68);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.devotional-meta-mark {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 0 5px rgba(56,189,248,.12);
+}
+
+.devotional-meta-divider {
+  width: 1px;
+  height: 13px;
+  background: rgba(255,255,255,.22);
+}
+
+.devotional-hero-archive {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 2px;
+  padding: 13px 17px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color .25s ease, background .25s ease, border-color .25s ease, transform .25s ease;
+}
+
+.devotional-hero-archive span {
+  color: #8bdcff;
+  font-size: 16px;
+  transition: transform .25s ease;
+}
+
+.devotional-hero-archive:hover {
+  transform: translateY(-2px);
+  border-color: #8bdcff;
+  color: #0b1830;
+  background: #8bdcff;
+}
+
+.devotional-hero-archive:hover span {
+  color: #0b1830;
+  transform: translate(2px, -2px);
+}
+
+.devotional-hero-bottom-line {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(139,220,255,.45), transparent);
+}
+
+.devotional-reading-area {
+  padding: 34px 24px 108px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(56,189,248,.045), transparent 35%),
+    #f7f8f5;
+}
+
+.devotional-reading-container {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.devotional-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 28px;
+  color: #8994a0;
+  font-size: 11px;
+  letter-spacing: .035em;
+}
+
+.devotional-breadcrumb a {
+  color: #4d7188;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.devotional-breadcrumb a:hover {
+  color: #0876a7;
+}
+
+.devotional-loading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 150px;
+  padding: 30px;
+  border: 1px solid rgba(11,24,48,.08);
+  border-radius: 14px;
+  color: #667383;
+  background: rgba(255,255,255,.72);
+  font-size: 13px;
+}
+
+.devotional-loading[hidden] {
+  display: none !important;
+}
+
+.devotional-loading-mark {
+  width: 17px;
+  height: 17px;
+  border: 2px solid rgba(56,189,248,.22);
+  border-top-color: #168ac0;
+  border-radius: 50%;
+  animation: devotionalSpin .8s linear infinite;
+}
+
+.devotional-loading.content-error {
+  border-color: rgba(165,46,40,.18);
+  color: #a52e28;
+}
+
+.devotional-article {
+  color: #263444;
+}
+
+.devotional-article[hidden] {
+  display: none !important;
+}
+
+.devotional-reading-progress {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 3px;
+  margin: 0 -24px 30px;
+  overflow: hidden;
+  background: rgba(11,24,48,.07);
+}
+
+.devotional-reading-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #168ac0, #8bdcff);
+  transition: width .12s linear;
+}
+
+.devotional-article-heading {
+  max-width: 850px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+.devotional-article-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 15px;
+  color: #168ac0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.devotional-article-kicker::before,
+.devotional-article-kicker::after {
+  width: 22px;
+  height: 1px;
+  background: #38bdf8;
+  content: "";
+}
+
+.devotional-article-heading h2 {
+  margin: 0;
+  color: #0b1830;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+
+.devotional-article-byline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px 13px;
+  margin: 18px 0 0;
+  color: #7b8794;
+  font-size: 11px;
+  letter-spacing: .035em;
+}
+
+.devotional-article-byline span + span::before {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin: 0 13px 2px 0;
+  border-radius: 50%;
+  background: #38bdf8;
+  content: "";
+}
+
+.devotional-reference-chip {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 20px;
+  padding: 9px 15px;
+  border: 1px solid rgba(22,138,192,.18);
+  border-radius: 999px;
+  color: #0876a7;
+  background: rgba(56,189,248,.07);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.devotional-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 30px;
+  padding: 13px 15px;
+  border: 1px solid rgba(11,24,48,.09);
+  border-radius: 10px;
+  background: rgba(255,255,255,.76);
+}
+
+.devotional-toolbar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.devotional-toolbar-label {
+  margin-right: 5px;
+  color: #87919c;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.devotional-tool-button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid rgba(11,24,48,.12);
+  border-radius: 999px;
+  color: #344457;
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .035em;
+  cursor: pointer;
+  transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.devotional-tool-button:hover {
+  transform: translateY(-1px);
+  border-color: #38bdf8;
+  color: #0b1830;
+  background: #f1faff;
+  box-shadow: 0 5px 14px rgba(11,24,48,.06);
+}
+
+.devotional-tool-button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.devotional-tool-button:focus-visible,
+.devotional-hero-archive:focus-visible,
+.devotional-toc a:focus-visible,
+.devotional-bottom-link:focus-visible {
+  outline: 3px solid rgba(56,189,248,.5);
+  outline-offset: 3px;
+}
+
+.devotional-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  align-items: start;
+  gap: clamp(30px, 5vw, 66px);
+}
+
+.devotional-reading-column {
+  min-width: 0;
+}
+
+.devotional-featured-image {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  margin: 0 0 30px;
+  border-radius: 13px;
+  object-fit: cover;
+  box-shadow: 0 16px 40px rgba(11,24,48,.09);
+}
+
+.devotional-scripture-card {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 34px;
+  padding: clamp(26px, 4vw, 42px);
+  border: 1px solid rgba(56,189,248,.16);
+  border-radius: 13px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(56,189,248,.13), transparent 36%),
+    linear-gradient(135deg, #0b1830, #122b45);
+  color: #fff;
+  box-shadow: 0 15px 35px rgba(11,24,48,.12);
+}
+
+.devotional-scripture-card::after {
+  position: absolute;
+  right: 22px;
+  bottom: -70px;
+  color: rgba(139,220,255,.08);
+  content: "“";
+  font-family: Fraunces, Georgia, serif;
+  font-size: 260px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.devotional-scripture-label {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 18px;
+  color: #8bdcff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.devotional-scripture-text {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: rgba(255,255,255,.94);
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  font-weight: 300;
+  line-height: 1.55;
+  letter-spacing: -.015em;
+  white-space: pre-line;
+}
+
+.devotional-scripture-reference {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 20px;
+  color: #8bdcff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.devotional-section {
+  scroll-margin-top: 110px;
+  margin: 0 0 34px;
+  padding: 0 0 31px;
+  border-bottom: 1px solid rgba(11,24,48,.09);
+}
+
+.devotional-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0 0 15px;
+}
+
+.devotional-section-number {
+  display: grid;
+  flex: 0 0 29px;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border: 1px solid rgba(22,138,192,.2);
+  border-radius: 50%;
+  color: #168ac0;
+  background: rgba(56,189,248,.07);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.devotional-section-heading h3 {
+  margin: 0;
+  color: #0b1830;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  font-weight: 400;
+  letter-spacing: -.025em;
+}
+
+.devotional-prose {
+  color: #4c5968;
+  font-size: var(--devotional-reading-size);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  transition: font-size .2s ease;
+}
+
+.devotional-prose p {
+  margin: 0 0 1.1em;
+  line-height: inherit;
+}
+
+.devotional-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.devotional-prose strong {
+  color: #0b1830;
+  font-weight: 700;
+}
+
+.devotional-prose em {
+  color: #344c62;
+}
+
+.devotional-key-lesson {
+  padding: 24px 25px;
+  border: 1px solid rgba(56,189,248,.2);
+  border-left: 3px solid #38bdf8;
+  border-radius: 10px;
+  background: linear-gradient(110deg, rgba(56,189,248,.09), rgba(255,255,255,.75));
+}
+
+.devotional-key-lesson .devotional-prose {
+  color: #263f55;
+}
+
+.devotional-prayer-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 34px);
+  border: 1px solid rgba(11,24,48,.1);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(11,24,48,.045);
+}
+
+.devotional-prayer-card::after {
+  position: absolute;
+  right: -16px;
+  bottom: -48px;
+  width: 150px;
+  height: 150px;
+  border: 1px solid rgba(56,189,248,.16);
+  border-radius: 50%;
+  box-shadow: 0 0 0 20px rgba(56,189,248,.025), 0 0 0 40px rgba(56,189,248,.02);
+  content: "";
+  pointer-events: none;
+}
+
+.devotional-prayer-card .devotional-section-heading {
+  position: relative;
+  z-index: 1;
+}
+
+.devotional-prayer-card .devotional-prose {
+  position: relative;
+  z-index: 1;
+}
+
+.devotional-sidebar {
+  position: sticky;
+  top: 112px;
+  display: grid;
+  gap: 15px;
+}
+
+.devotional-side-card {
+  padding: 21px;
+  border: 1px solid rgba(11,24,48,.09);
+  border-radius: 11px;
+  background: rgba(255,255,255,.8);
+  box-shadow: 0 8px 24px rgba(11,24,48,.035);
+}
+
+.devotional-side-kicker {
+  margin: 0 0 13px;
+  color: #168ac0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+
+.devotional-progress-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 9px;
+  color: #596777;
+  font-size: 11px;
+}
+
+.devotional-progress-copy strong {
+  color: #0b1830;
+  font-size: 11px;
+}
+
+.devotional-progress-track {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #e8edf1;
+}
+
+.devotional-progress-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #168ac0, #8bdcff);
+  transition: width .15s ease;
+}
+
+.devotional-toc {
+  display: grid;
+  gap: 3px;
+}
+
+.devotional-toc a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 8px;
+  border-radius: 6px;
+  color: #596777;
+  font-size: 11px;
+  text-decoration: none;
+  transition: color .2s ease, background .2s ease;
+}
+
+.devotional-toc a span {
+  color: #9aa5af;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.devotional-toc a:hover,
+.devotional-toc a.is-active {
+  color: #0876a7;
+  background: rgba(56,189,248,.08);
+}
+
+.devotional-side-quote {
+  padding: 23px;
+  border: 0;
+  border-radius: 11px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(56,189,248,.16), transparent 50%),
+    #0b1830;
+}
+
+.devotional-side-quote p {
+  margin: 0;
+  color: rgba(255,255,255,.84);
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.devotional-side-quote span {
+  display: block;
+  margin-top: 13px;
+  color: #8bdcff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.devotional-archive-card h3 {
+  margin: 0 0 8px;
+  color: #0b1830;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.devotional-archive-card p {
+  margin: 0 0 15px;
+  color: #6b7784;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.devotional-bottom-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(11,24,48,.1);
+}
+
+.devotional-bottom-link {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border: 1px solid rgba(11,24,48,.15);
+  border-radius: 999px;
+  color: #0b1830;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.devotional-bottom-link:hover {
+  transform: translateY(-2px);
+  border-color: #0b1830;
+  color: #fff;
+  background: #0b1830;
+}
+
+.devotional-empty-section {
+  display: none;
+}
+
+@keyframes devotionalSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes devotionalOrbFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: .75; }
+  50% { transform: translate3d(0, -12px, 0); opacity: 1; }
+}
+
+@media (max-width: 980px) {
+  .devotional-layout {
+    grid-template-columns: minmax(0, 1fr) 235px;
+    gap: 28px;
+  }
+
+  .devotional-sidebar {
+    top: 100px;
+  }
+}
+
+@media (max-width: 760px) {
+  .devotional-hero {
+    min-height: 440px;
+    padding: 135px 0 60px;
+  }
+
+  .devotional-hero-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .devotional-hero h1 {
+    font-size: clamp(3rem, 11vw, 4.6rem);
+  }
+
+  .devotional-hero-description {
+    max-width: 520px;
+    margin-top: 19px;
+    font-size: 14px;
+  }
+
+  .devotional-hero-meta {
+    margin-top: 23px;
+    font-size: 9px;
+  }
+
+  .devotional-hero-archive {
+    margin: 0;
+  }
+
+  .devotional-reading-area {
+    padding: 27px 20px 76px;
+  }
+
+  .devotional-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .devotional-sidebar {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .devotional-sidebar .devotional-toc-card {
+    grid-row: span 2;
+  }
+
+  .devotional-reading-progress {
+    margin-right: -20px;
+    margin-left: -20px;
+  }
+
+  .devotional-article-heading {
+    margin-bottom: 28px;
+  }
+
+  .devotional-toolbar {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .devotional-hero {
+    min-height: 420px;
+    padding: 124px 0 48px;
+  }
+
+  .devotional-hero h1 {
+    font-size: clamp(2.8rem, 13vw, 3.8rem);
+  }
+
+  .devotional-hero-eyebrow {
+    margin-bottom: 17px;
+    font-size: 9px;
+  }
+
+  .devotional-hero-description {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .devotional-hero-meta {
+    gap: 9px;
+    letter-spacing: .08em;
+  }
+
+  .devotional-reading-area {
+    padding: 22px 16px 62px;
+  }
+
+  .devotional-reading-progress {
+    margin-right: -16px;
+    margin-left: -16px;
+  }
+
+  .devotional-breadcrumb {
+    margin-bottom: 22px;
+  }
+
+  .devotional-article-heading h2 {
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
+
+  .devotional-article-byline {
+    font-size: 10px;
+  }
+
+  .devotional-toolbar {
+    gap: 10px;
+    padding: 11px;
+  }
+
+  .devotional-toolbar-group {
+    width: 100%;
+  }
+
+  .devotional-tool-button {
+    min-height: 36px;
+    padding: 8px 10px;
+  }
+
+  .devotional-scripture-card {
+    padding: 25px 22px;
+  }
+
+  .devotional-scripture-text {
+    font-size: 1.35rem;
+  }
+
+  .devotional-section {
+    margin-bottom: 27px;
+    padding-bottom: 25px;
+  }
+
+  .devotional-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .devotional-sidebar .devotional-toc-card {
+    grid-row: auto;
+  }
+
+  .devotional-bottom-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .devotional-bottom-link {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .devotional-page *,
+  .devotional-page *::before,
+  .devotional-page *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media print {
+  .hero-nav,
+  .swc-footer,
+  .devotional-hero,
+  .devotional-breadcrumb,
+  .devotional-toolbar,
+  .devotional-sidebar,
+  .devotional-reading-progress,
+  .devotional-bottom-actions {
+    display: none !important;
+  }
+
+  .devotional-reading-area {
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .devotional-layout {
+    display: block !important;
+  }
+
+  .devotional-scripture-card {
+    color: #111 !important;
+    background: #f2f5f7 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .devotional-scripture-text,
+  .devotional-scripture-reference {
+    color: #111 !important;
+  }
+
+  .devotional-page {
+    background: #fff !important;
+  }
+}
