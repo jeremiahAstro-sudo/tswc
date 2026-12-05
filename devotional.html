@@ -2,36 +2,1023 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Read today's devotional from The Still Waters Church.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Spend a moment in God's Word with the daily devotional from The Still Waters Church. Read, reflect and grow in faith.">
+  <meta name="theme-color" content="#0b1830">
   <title>Daily Devotional | The Still Waters Church</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/plan-visit.css">
   <link rel="stylesheet" href="css/content.css">
+  <link rel="stylesheet" href="css/devotional-page.css">
 </head>
-<body class="content-page" data-devotional-page>
-  <header class="content-site-header">
-    <div class="content-site-header-inner">
-      <a class="content-brand" href="index.html">The Still Waters Church</a>
-      <nav class="content-site-nav" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="devotional.html" aria-current="page">Today's devotional</a>
-        <a href="devotional-archive.html">Devotional archive</a>
+
+<body class="content-page devotional-page" data-devotional-page>
+<header class="hero-nav" id="heroNav">
+
+  <div class="container">
+
+    <div class="nav-inner">
+
+      <a href="index.html" class="brand">
+
+        <img
+          class="brand-logo"
+          src="https://storage.googleapis.com/production-fatcow-v1-0-3/043/200043/aFNWj1vP/de960ecce32c4847a9ca3c0269ac7518"
+          alt="The Still Waters Church"
+        >
+
+        <span class="brand-name">
+
+          <span class="brand-main">
+            The Still Waters
+          </span>
+
+          <span class="brand-sub">
+            Church
+          </span>
+
+        </span>
+
+      </a>
+
+
+      <!-- =================================================
+           DESKTOP NAV
+      ================================================== -->
+
+      <nav class="desktop-nav">
+
+        <div class="nav-item">
+
+          <a
+            href="index.html"
+            class="nav-link"
+          >
+
+            <span>
+              Home
+            </span>
+
+          </a>
+
+        </div>
+
+
+        <div class="nav-item">
+
+          <a
+            href="about.html"
+            class="nav-link nav-active"
+            aria-current="page"
+          >
+
+            <span>
+              About
+            </span>
+
+          </a>
+
+        </div>
+
+
+        <div class="nav-item">
+
+          <a
+            href="sermons.html"
+            class="nav-link"
+          >
+
+            <span>
+              Sermons
+            </span>
+
+          </a>
+
+        </div>
+
+
+        <div class="nav-item">
+
+          <a
+            href="testimonies.html"
+            class="nav-link"
+          >
+
+            <span>
+              Testimonies
+            </span>
+
+          </a>
+
+        </div>
+
+
+        <div class="nav-item">
+
+          <a
+            href="contact.html"
+            class="nav-link"
+          >
+
+            <span>
+              Contact
+            </span>
+
+          </a>
+
+        </div>
+
+
+        <div class="nav-item">
+          <a href="devotional.html" class="nav-link">
+            <span>Devotional</span>
+          </a>
+        </div>
+
       </nav>
+
+
+      <div class="nav-right">
+
+        <a
+          href="#"
+          class="nav-cta"
+        >
+
+          <span>
+            Plan a visit
+          </span>
+
+          <span class="nav-cta-arrow">
+            ↗︎
+          </span>
+
+        </a>
+
+
+        <button
+          type="button"
+          class="mobile-menu"
+          id="mobileMenuButton"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+
+          <span class="mobile-menu-icon">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+          </span>
+
+        </button>
+
+      </div>
+
     </div>
-  </header>
-  <main class="content-page-main">
-    <p id="devotionalStatus" class="content-status" role="status" aria-live="polite">Loading today's devotional…</p>
-    <article id="devotionalArticle" hidden></article>
-    <p><a class="content-text-link" href="devotional-archive.html">Browse previous devotionals</a></p>
+
+
+    <!-- =================================================
+         MOBILE NAV
+    ================================================== -->
+
+    <nav
+      class="mobile-nav"
+      id="mobileNav"
+      aria-hidden="true"
+    >
+
+      <a
+        href="index.html"
+      >
+
+        <span>
+          Home
+        </span>
+
+        <span>
+          ↗︎
+        </span>
+
+      </a>
+
+
+      <a
+        href="about.html"
+        class="nav-active"
+        aria-current="page"
+      >
+
+        <span>
+          About
+        </span>
+
+        <span>
+          ↗︎
+        </span>
+
+      </a>
+
+
+      <a
+        href="sermons.html"
+      >
+
+        <span>
+          Sermons
+        </span>
+
+        <span>
+          ↗︎
+        </span>
+
+      </a>
+
+
+      <a
+        href="testimonies.html"
+      >
+
+        <span>
+          Testimonies
+        </span>
+
+        <span>
+          ↗︎
+        </span>
+
+      </a>
+
+
+      <a
+        href="contact.html"
+      >
+
+        <span>
+          Contact
+        </span>
+
+        <span>
+          ↗︎
+        </span>
+
+      </a>
+
+
+
+      <a href="devotional.html">
+        <span>Devotional</span>
+        <span>↗︎</span>
+      </a>
+
+      <div class="mobile-nav-divider"></div>
+
+
+      <a
+        href="#"
+        class="mobile-visit"
+      >
+
+        <span>
+          Plan a visit
+        </span>
+
+        <span>
+          ↗︎
+        </span>
+
+      </a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+  <main class="devotional-page-main">
+    <section class="devotional-hero" aria-labelledby="devotionalHeroTitle">
+      <div class="devotional-hero-orb devotional-hero-orb-one"></div>
+      <div class="devotional-hero-orb devotional-hero-orb-two"></div>
+      <div class="container devotional-hero-inner">
+        <div class="devotional-hero-copy">
+          <p class="devotional-hero-eyebrow"><span></span> A moment in the Word</p>
+          <h1 id="devotionalHeroTitle">Rooted in the Word.<br><em>Growing in grace.</em></h1>
+          <p class="devotional-hero-description">
+            Make room for God in the middle of your day. Pause, read, reflect and let His Word shape the way you live.
+          </p>
+          <div class="devotional-hero-meta">
+            <span class="devotional-meta-mark"></span>
+            <span id="devotionalHeroDate">A daily moment with God</span>
+            <span class="devotional-meta-divider"></span>
+            <span>Read · Reflect · Respond</span>
+          </div>
+        </div>
+        <a class="devotional-hero-archive" href="devotional-archive.html">
+          Explore the archive <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="devotional-hero-bottom-line"></div>
+    </section>
+
+    <section class="devotional-reading-area" aria-label="Daily devotional">
+      <div class="devotional-reading-container">
+        <div class="devotional-breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Daily devotional</span>
+        </div>
+
+        <div class="devotional-loading" id="devotionalStatus" role="status" aria-live="polite">
+          <span class="devotional-loading-mark"></span>
+          <span>Preparing today's devotional…</span>
+        </div>
+
+        <article id="devotionalArticle" class="devotional-article" hidden></article>
+      </div>
+    </section>
   </main>
-  <footer class="content-page-footer">
-    <a href="index.html">The Still Waters Church</a>
-  </footer>
+
+<footer class="swc-footer">
+
+  <div class="swc-footer-background-word">
+
+    <span>
+      Still Waters
+    </span>
+
+  </div>
+
+
+  <!-- NEWSLETTER -->
+
+  <section class="swc-newsletter">
+
+    <div class="swc-footer-container">
+
+      <div class="swc-newsletter-inner">
+
+        <div>
+
+          <div class="swc-eyebrow">
+
+            <span class="swc-eyebrow-line"></span>
+
+            <span class="swc-eyebrow-text">
+              Stay Connected
+            </span>
+
+          </div>
+
+
+          <h2 class="swc-newsletter-title">
+
+            Words for the journey—
+            <em>straight to your inbox.</em>
+
+          </h2>
+
+
+          <p class="swc-newsletter-description">
+
+            Receive encouragement, church updates,
+            upcoming gatherings and moments from the
+            life of The Still Waters Church.
+
+          </p>
+
+        </div>
+
+
+        <div>
+
+          <form
+            class="swc-newsletter-form"
+            id="swcNewsletterForm"
+          >
+
+            <div class="swc-newsletter-form-row">
+
+              <div class="swc-input-wrapper">
+
+                <input
+                  id="swcEmail"
+                  class="swc-email-input"
+                  type="email"
+                  placeholder="you@example.com"
+                  required
+                >
+
+              </div>
+
+
+              <button
+                class="swc-subscribe-btn"
+                type="submit"
+              >
+
+                Subscribe
+
+              </button>
+
+            </div>
+
+          </form>
+
+
+          <p class="swc-newsletter-note">
+
+            A note from The Still Waters Church.
+            Unsubscribe anytime.
+
+          </p>
+
+
+          <p
+            class="swc-newsletter-message"
+            id="swcNewsletterMessage"
+          >
+
+            Thank you for joining us. We'll be in touch.
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- MAIN FOOTER -->
+
+  <div class="swc-main-footer">
+
+    <div class="swc-footer-container">
+
+      <div class="swc-footer-grid">
+
+
+        <!-- CHURCH -->
+
+        <div class="swc-brand">
+
+          <a
+            href="index.html"
+            class="swc-logo-placeholder"
+          >
+
+            SW
+
+          </a>
+
+
+          <h3 class="swc-brand-name">
+
+            THE STILL
+            <span>WATERS</span>
+            CHURCH
+
+          </h3>
+
+
+          <p class="swc-brand-tagline">
+
+            A place to encounter God, grow in faith,
+            and find a people to journey with.
+
+          </p>
+
+
+          <div class="swc-small-line"></div>
+
+
+          <ul class="swc-contact-list">
+
+
+            <li>
+
+              <svg
+                class="swc-contact-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+
+                <path
+                  d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"
+                />
+
+                <circle
+                  cx="12"
+                  cy="10"
+                  r="3"
+                />
+
+              </svg>
+
+
+              <span>
+
+                15 Church Street, Wakefield,
+                West Yorkshire, United Kingdom
+
+              </span>
+
+            </li>
+
+
+            <li>
+
+              <svg
+                class="swc-contact-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2
+                  19.79 19.79 0 0 1-8.63-3.07
+                  19.5 19.5 0 0 1-6-6
+                  19.79 19.79 0 0 1-3.07-8.67
+                  A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72
+                  12.84 12.84 0 0 0 .7 2.81
+                  2 2 0 0 1-.45 2.11L8.09 9.91
+                  a16 16 0 0 0 6 6l1.27-1.27
+                  a2 2 0 0 1 2.11-.45
+                  12.84 12.84 0 0 0 2.81.7
+                  A2 2 0 0 1 22 16.92z"
+                />
+
+              </svg>
+
+
+              <a href="tel:+441234567890">
+
+                +44 1234 567 890
+
+              </a>
+
+            </li>
+
+
+            <li>
+
+              <svg
+                class="swc-contact-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+
+                <path
+                  d="m22 7-9 5.7a2 2 0 0 1-2 0L2 7"
+                />
+
+                <rect
+                  x="2"
+                  y="4"
+                  width="20"
+                  height="16"
+                  rx="2"
+                />
+
+              </svg>
+
+
+              <a href="mailto:hello@stillwaterschurch.org">
+
+                hello@stillwaterschurch.org
+
+              </a>
+
+            </li>
+
+          </ul>
+
+
+          <div class="swc-socials">
+
+
+            <a
+              href="#"
+              class="swc-social"
+              aria-label="Facebook"
+            >
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+
+                <path
+                  d="M14 8h3V5h-3c-3.3 0-5 1.7-5 5v2H6v3h3v6h3v-6h3l1-3h-4v-2c0-1.3.7-2 2-2z"
+                />
+
+              </svg>
+
+            </a>
+
+
+            <a
+              href="#"
+              class="swc-social"
+              aria-label="Instagram"
+            >
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+
+                <rect
+                  x="3"
+                  y="3"
+                  width="18"
+                  height="18"
+                  rx="5"
+                />
+
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                />
+
+                <circle
+                  cx="17.5"
+                  cy="6.5"
+                  r="1"
+                />
+
+              </svg>
+
+            </a>
+
+
+            <a
+              href="#"
+              class="swc-social"
+              aria-label="YouTube"
+            >
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+
+                <path
+                  d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"
+                />
+
+              </svg>
+
+            </a>
+
+
+            <a
+              href="#"
+              class="swc-social"
+              aria-label="TikTok"
+            >
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+
+                <path
+                  d="M15 3c.3 2 1.5 3.6 3.4 4.2v3.1c-1.3-.1-2.5-.5-3.4-1.2v6.3a5.6 5.6 0 1 1-4.8-5.5v3.2a2.4 2.4 0 1 0 1.7 2.3V3H15z"
+                />
+
+              </svg>
+
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- SERVICE TIMES -->
+
+        <div>
+
+          <div class="swc-column-heading">
+
+            <span class="swc-column-heading-line"></span>
+
+            <span>
+              Service Times
+            </span>
+
+          </div>
+
+
+          <div class="swc-service-box">
+
+
+            <div class="swc-service-location">
+
+              <h4>
+                Wakefield
+              </h4>
+
+
+              <div class="swc-service-row">
+
+                <span class="swc-service-day">
+                  Sun
+                </span>
+
+                <span class="swc-service-time">
+                  10:30 AM
+                </span>
+
+              </div>
+
+
+              <div class="swc-service-row">
+
+                <span class="swc-service-day">
+                  Wed
+                </span>
+
+                <span class="swc-service-time">
+                  7:00 PM
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="swc-service-location">
+
+              <h4>
+                Prayer Gathering
+              </h4>
+
+
+              <div class="swc-service-row">
+
+                <span class="swc-service-day">
+                  Fri
+                </span>
+
+                <span class="swc-service-time">
+                  7:00 PM
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="swc-service-location">
+
+              <h4>
+                First Sunday
+              </h4>
+
+
+              <div class="swc-service-row">
+
+                <span class="swc-service-day">
+                  Sun
+                </span>
+
+                <span class="swc-service-time">
+                  Communion · 10:30 AM
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- EXPLORE -->
+
+        <div>
+
+          <div class="swc-column-heading">
+
+            <span class="swc-column-heading-line"></span>
+
+            <span>
+              Explore
+            </span>
+
+          </div>
+
+
+          <ul class="swc-footer-nav">
+
+
+            <li>
+
+              <a href="index.html">
+
+                <span>
+                  Home
+                </span>
+
+                <span>
+                  ↗︎
+                </span>
+
+              </a>
+
+            </li>
+
+
+            <li>
+
+              <a href="about.html">
+
+                <span>
+                  About Us
+                </span>
+
+                <span>
+                  ↗︎
+                </span>
+
+              </a>
+
+            </li>
+
+
+            <li>
+
+              <a href="index.html#lead-pastor">
+
+                <span>
+                  Our Pastor
+                </span>
+
+                <span>
+                  ↗︎
+                </span>
+
+              </a>
+
+            </li>
+
+
+            <li>
+
+              <a href="testimonies.html">
+
+                <span>
+                  Stories &amp; Testimonies
+                </span>
+
+                <span>
+                  ↗︎
+                </span>
+
+              </a>
+
+            </li>
+
+
+            <li>
+
+              <a href="index.html#make-room-for-the-word">
+
+                <span>
+                  Services
+                </span>
+
+                <span>
+                  ↗︎
+                </span>
+
+              </a>
+
+            </li>
+
+
+            <li>
+
+              <a href="#">
+
+                <span>
+                  Plan Your Visit
+                </span>
+
+                <span>
+                  ↗︎
+                </span>
+
+              </a>
+
+            </li>
+
+
+            <li>
+
+              <a href="contact.html">
+
+                <span>
+                  Contact
+                </span>
+
+                <span>
+                  ↗︎
+                </span>
+
+              </a>
+
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- BOTTOM BAR -->
+
+  <div class="swc-footer-bottom">
+
+    <div class="swc-footer-container">
+
+      <div class="swc-footer-bottom-inner">
+
+
+        <p class="swc-copyright">
+
+          ©
+          <span id="swcYear">
+            2026
+          </span>
+
+          The Still Waters Church ·
+          All rights reserved.
+
+        </p>
+
+
+        <div class="swc-legal">
+
+          <a href="#">
+            Privacy
+          </a>
+
+          <a href="#">
+            Terms
+          </a>
+
+
+          <button
+            class="swc-scroll-top"
+            id="swcScrollTop"
+            aria-label="Back to top"
+          >
+
+            ↑
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</footer>
+
   <script src="js/api.js"></script>
   <script src="js/content-utils.js"></script>
+  <script src="js/plan-visit.js"></script>
   <script src="js/devotional.js"></script>
+  <script src="js/about.js"></script>
   <script src="js/notifications.js"></script>
 </body>
 </html>
