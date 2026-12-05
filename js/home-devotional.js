@@ -19,8 +19,6 @@
     var excerpt = data.Introduction || data.Main_Content || "";
     if (excerpt.length > 360) excerpt = excerpt.slice(0, 357).trimEnd() + "…";
     window.TSWCContent.renderText(document.getElementById("homeDevotionalExcerpt"), excerpt);
-    document.getElementById("homeDevotionalLink").href =
-      "devotional.html?id=" + encodeURIComponent(data.Devotional_ID);
     preview.hidden = false;
     status.hidden = true;
   }).catch(function (error) {
