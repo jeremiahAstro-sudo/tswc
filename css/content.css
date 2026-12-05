@@ -123,52 +123,6 @@
   color: #a52e28 !important;
 }
 
-/* =========================================
-   VERSE OF THE DAY
-========================================= */
-
-.daily-verse-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(240px, .7fr);
-  gap: clamp(32px, 7vw, 90px);
-  align-items: start;
-}
-
-.daily-verse-date {
-  color: var(--content-muted);
-  font-size: .9rem;
-}
-
-.daily-verse-reference {
-  margin: 26px 0 12px;
-  color: #0876a7;
-  font-size: .9rem;
-  font-weight: 700;
-  letter-spacing: .05em;
-}
-
-.daily-verse-text {
-  max-width: 760px;
-  margin: 0;
-  color: var(--content-navy);
-  font-family: Fraunces, Georgia, serif;
-  font-size: clamp(1.7rem, 3.6vw, 2.7rem);
-  line-height: 1.38;
-}
-
-.daily-verse-message {
-  margin-top: 20px;
-  font-size: 1.05rem;
-  line-height: 1.7;
-}
-
-.daily-verse-reflection {
-  padding: 24px;
-  border-left: 2px solid var(--content-blue);
-  background: #fff;
-}
-
-.daily-verse-reflection h3,
 .devotional-preview h3 {
   margin: 0 0 10px;
   color: var(--content-navy);
@@ -177,22 +131,470 @@
   font-weight: 400;
 }
 
-.daily-verse-reflection p,
 .devotional-prose p {
   margin: 0 0 1em;
   line-height: 1.75;
 }
 
-.daily-verse-reflection p:last-child,
 .devotional-prose p:last-child {
   margin-bottom: 0;
 }
 
+/* =========================================
+   TSWC VERSE OF THE DAY
+   Editorial UI redesign
+========================================= */
+
+.daily-verse-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 8% 12%,
+      rgba(56, 189, 248, .09),
+      transparent 30%
+    ),
+    linear-gradient(
+      180deg,
+      #f7f8f5 0%,
+      #f1f5f8 100%
+    );
+}
+
+.daily-verse-section::before {
+  position: absolute;
+  top: -170px;
+  right: -150px;
+  z-index: -1;
+  width: 430px;
+  height: 430px;
+  border: 1px solid rgba(11, 24, 48, .055);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.daily-verse-section::after {
+  position: absolute;
+  top: -105px;
+  right: -85px;
+  z-index: -1;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(11, 24, 48, .045);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.daily-verse-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(270px, .75fr);
+  gap: clamp(22px, 3.5vw, 42px);
+  align-items: stretch;
+}
+
+/* Main scripture card */
+
+.daily-verse-layout > div:first-child {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 470px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(30px, 5vw, 58px);
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 5px;
+  color: #fff;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(56, 189, 248, .18),
+      transparent 38%
+    ),
+    linear-gradient(
+      135deg,
+      #0b1830 0%,
+      #112747 58%,
+      #0b1830 100%
+    );
+  box-shadow: 0 22px 55px rgba(11, 24, 48, .13);
+}
+
+.daily-verse-layout > div:first-child::before {
+  position: absolute;
+  top: 5px;
+  right: 26px;
+  color: rgba(255, 255, 255, .055);
+  font-family: Georgia, serif;
+  font-size: clamp(180px, 25vw, 310px);
+  line-height: 1;
+  content: "“";
+  pointer-events: none;
+}
+
+.daily-verse-layout > div:first-child::after {
+  position: absolute;
+  right: -95px;
+  bottom: -180px;
+  width: 330px;
+  height: 330px;
+  border: 1px solid rgba(255, 255, 255, .09);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+/* Eyebrow */
+
+.daily-verse-layout .content-eyebrow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 17px;
+  color: #8bdcff;
+  font-size: .69rem;
+  letter-spacing: .19em;
+}
+
+.daily-verse-layout .content-eyebrow::before {
+  width: 27px;
+  height: 1px;
+  background: #38bdf8;
+  content: "";
+}
+
+/* Heading */
+
+.daily-verse-layout h2#dailyVerseHeading {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #fff;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+
+/* Date */
+
+.daily-verse-date {
+  position: relative;
+  z-index: 1;
+  margin: 17px 0 0;
+  color: rgba(255, 255, 255, .62);
+  font-size: .82rem;
+  letter-spacing: .035em;
+}
+
+/* Loading and error states */
+
+.daily-verse-layout #dailyVerseStatus {
+  position: relative;
+  z-index: 1;
+  max-width: 430px;
+  margin: 28px 0 0;
+  padding: 13px 16px;
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 3px;
+  color: rgba(255, 255, 255, .85);
+  background: rgba(255, 255, 255, .07);
+  font-size: .9rem;
+}
+
+.daily-verse-layout #dailyVerseStatus.content-error {
+  color: #ffd5d5 !important;
+  border-color: rgba(255, 170, 170, .35);
+}
+
+/* Verse content */
+
+#dailyVerseContent {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-top: 30px;
+}
+
+.daily-verse-reference {
+  display: inline-flex;
+  align-items: center;
+  min-height: 31px;
+  margin: 0 0 20px;
+  padding: 6px 12px;
+  border: 1px solid rgba(139, 220, 255, .32);
+  border-radius: 2px;
+  color: #8bdcff;
+  background: rgba(56, 189, 248, .09);
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.daily-verse-text {
+  position: relative;
+  max-width: 760px;
+  margin: 0;
+  color: #fff;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(1.85rem, 3.5vw, 3.25rem);
+  font-weight: 300;
+  letter-spacing: -.025em;
+  line-height: 1.32;
+  overflow-wrap: anywhere;
+}
+
+.daily-verse-message {
+  max-width: 650px;
+  margin: 24px 0 0;
+  color: rgba(255, 255, 255, .76);
+  font-size: clamp(.94rem, 1.3vw, 1.04rem);
+  line-height: 1.85;
+}
+
+/* Copy and share buttons */
+
 .daily-verse-actions {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 26px;
+  gap: 11px;
+  margin-top: 34px;
+}
+
+.daily-verse-actions .content-button {
+  min-height: 46px;
+  padding: 12px 20px;
+  border-radius: 2px;
+  font-size: .82rem;
+  letter-spacing: .01em;
+}
+
+.daily-verse-actions .content-button:first-child {
+  border-color: #38bdf8;
+  color: #0b1830;
+  background: #38bdf8;
+}
+
+.daily-verse-actions .content-button:first-child:hover,
+.daily-verse-actions .content-button:first-child:focus-visible {
+  border-color: #fff;
+  color: #0b1830;
+  background: #fff;
+}
+
+.daily-verse-actions .content-button-secondary {
+  border-color: rgba(255, 255, 255, .35);
+  color: #fff;
+  background: transparent;
+}
+
+.daily-verse-actions .content-button-secondary:hover,
+.daily-verse-actions .content-button-secondary:focus-visible {
+  border-color: #fff;
+  color: #0b1830;
+  background: #fff;
+}
+
+/* Reflection and prayer panel */
+
+.daily-verse-reflection {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  padding: clamp(27px, 3.6vw, 42px);
+  border: 1px solid rgba(11, 24, 48, .09);
+  border-radius: 5px;
+  color: #263444;
+  background: #fff;
+  box-shadow: 0 16px 45px rgba(11, 24, 48, .055);
+}
+
+.daily-verse-reflection::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 52px;
+  height: 3px;
+  background: #38bdf8;
+  content: "";
+}
+
+.daily-verse-reflection h3 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 0 14px;
+  color: #0b1830;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.daily-verse-reflection h3::before {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: #168ac0;
+  content: "";
+}
+
+.daily-verse-reflection h3:nth-of-type(2) {
+  margin-top: 34px;
+  padding-top: 27px;
+  border-top: 1px solid #e9eef2;
+}
+
+.daily-verse-reflection .devotional-prose {
+  color: #596675;
+  font-size: .91rem;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.daily-verse-reflection .devotional-prose p {
+  margin: 0 0 13px;
+  line-height: inherit;
+}
+
+.daily-verse-reflection .devotional-prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Keyboard focus */
+
+.daily-verse-actions .content-button:focus-visible {
+  outline: 3px solid #8bdcff;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   RESPONSIVE VERSE OF THE DAY
+========================================= */
+
+@media (max-width: 900px) {
+  .daily-verse-layout {
+    grid-template-columns: minmax(0, 1.2fr) minmax(230px, .8fr);
+    gap: 20px;
+  }
+
+  .daily-verse-layout > div:first-child {
+    min-height: 430px;
+    padding: 32px;
+  }
+
+  .daily-verse-reflection {
+    padding: 27px;
+  }
+
+  .daily-verse-text {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  }
+}
+
+@media (max-width: 700px) {
+  .daily-verse-section {
+    padding: 68px 20px;
+  }
+
+  .daily-verse-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .daily-verse-layout > div:first-child {
+    min-height: auto;
+    padding: 34px 25px;
+  }
+
+  .daily-verse-layout h2#dailyVerseHeading {
+    font-size: clamp(2.5rem, 10vw, 3.5rem);
+  }
+
+  .daily-verse-date {
+    margin-top: 13px;
+  }
+
+  #dailyVerseContent {
+    margin-top: 26px;
+  }
+
+  .daily-verse-text {
+    font-size: clamp(1.9rem, 7vw, 2.7rem);
+    line-height: 1.35;
+  }
+
+  .daily-verse-message {
+    margin-top: 19px;
+    font-size: .94rem;
+    line-height: 1.8;
+  }
+
+  .daily-verse-actions {
+    margin-top: 27px;
+  }
+
+  .daily-verse-actions .content-button {
+    flex: 1 1 auto;
+  }
+
+  .daily-verse-reflection {
+    padding: 29px 25px;
+  }
+
+  .daily-verse-reflection h3 {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .daily-verse-section {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .daily-verse-layout > div:first-child {
+    padding: 30px 21px;
+  }
+
+  .daily-verse-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .daily-verse-actions .content-button {
+    width: 100%;
+  }
+
+  .daily-verse-reflection {
+    padding: 25px 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daily-verse-section *,
+  .daily-verse-section *::before,
+  .daily-verse-section *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 /* =========================================
