@@ -417,20 +417,54 @@
   to { transform: rotate(360deg); }
 }
 
-/* Keep the desktop and mobile navigation mutually exclusive on this page. */
+/* Use one navigation list at every breakpoint to avoid duplicate links. */
 @media (min-width: 951px) {
-  .devotional-page #heroNav .desktop-nav { display: flex !important; }
-  .devotional-page #heroNav #mobileMenuButton { display: none !important; }
   .devotional-page #heroNav #mobileNav {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
+    position: absolute;
+    top: 50%;
+    right: 24px;
+    left: auto;
+    display: flex !important;
+    align-items: center;
+    gap: 2px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%);
+    pointer-events: auto;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
+  .devotional-page #heroNav #mobileNav a {
+    width: auto;
+    padding: 10px 8px;
+    color: rgba(255,255,255,.9);
+    font-size: 10px;
+    letter-spacing: .1em;
+  }
+  .devotional-page #heroNav #mobileNav a span:nth-child(2) {
+    display: none;
+  }
+  .devotional-page #heroNav #mobileNav .mobile-nav-divider {
+    display: none;
+  }
+  .devotional-page #heroNav #mobileNav .mobile-visit {
+    margin: 0 0 0 8px;
+    padding: 10px 12px;
+    border-radius: 999px;
+    color: #0b1830 !important;
+    background: #fff !important;
+  }
+  .devotional-page #heroNav.scrolled #mobileNav a:not(.mobile-visit) {
+    color: #0b1830;
+  }
+  .devotional-page #heroNav #mobileMenuButton { display: none !important; }
 }
 
 @media (max-width: 950px) {
-  .devotional-page #heroNav .desktop-nav { display: none !important; }
   .devotional-page #heroNav #mobileMenuButton { display: inline-flex !important; }
   .devotional-page #heroNav #mobileNav { display: block; }
   .devotional-page #heroNav #mobileNav:not(.active) {
