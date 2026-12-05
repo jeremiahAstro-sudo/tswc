@@ -6,7 +6,6 @@
 
   var status = document.getElementById("devotionalStatus");
   var article = document.getElementById("devotionalArticle");
-  var heroDate = document.getElementById("devotionalHeroDate");
   var queryId = new URLSearchParams(window.location.search).get("id");
 
   function make(tag, className, text) {
@@ -15,14 +14,6 @@
 
   function countWords(value) {
     return String(value || "").trim().split(/\s+/).filter(Boolean).length;
-  }
-
-  function readingMinutes(data) {
-    var total = [
-      data.Bible_Text, data.Introduction, data.Main_Content,
-      data.Key_Lesson, data.Reflection_Questions, data.Prayer_Point
-    ].map(countWords).reduce(function (sum, value) { return sum + value; }, 0);
-    return Math.max(1, Math.ceil(total / 220));
   }
 
   function addButton(group, label, action, ariaLabel) {
@@ -75,19 +66,9 @@
   function show(data) {
     article.replaceChildren();
 
-    var dateText = window.TSWCContent.dateLabel(data.Publish_Date);
-    var minutes = readingMinutes(data);
-    if (heroDate) heroDate.textContent = dateText || "A daily moment with God";
-
     var heading = make("header", "devotional-article-heading");
     heading.appendChild(make("p", "devotional-article-kicker", "Today's devotional"));
     heading.appendChild(make("h2", "", data.Title || "A moment in the Word"));
-
-    var byline = make("p", "devotional-article-byline");
-    if (dateText) byline.appendChild(make("span", "", dateText));
-    byline.appendChild(make("span", "", minutes + " minute read"));
-    if (data.Author) byline.appendChild(make("span", "", "By " + data.Author));
-    heading.appendChild(byline);
 
     if (data.Bible_Reference) {
       heading.appendChild(make("p", "devotional-article-reference", data.Bible_Reference));
@@ -123,7 +104,6 @@
       );
       window.open(url, "_blank", "noopener,noreferrer");
     });
-    addButton(actions, "Print", function () { window.print(); });
     toolbar.appendChild(actions);
     article.appendChild(toolbar);
 
@@ -156,9 +136,6 @@
     article.appendChild(reading);
 
     var footer = make("div", "devotional-article-footer");
-    var archiveLink = make("a", "devotional-bottom-link", "More devotionals");
-    archiveLink.href = "devotional-archive.html";
-    footer.appendChild(archiveLink);
     var copyLink = make("button", "devotional-bottom-link", "Copy article link");
     copyLink.type = "button";
     copyLink.addEventListener("click", function () {
