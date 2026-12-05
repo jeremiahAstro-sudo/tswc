@@ -383,6 +383,19 @@
   letter-spacing: .01em;
 }
 
+.daily-verse-actions .daily-verse-share-button {
+  width: 38px;
+  min-width: 38px;
+  flex: 0 0 38px;
+  padding: 8px;
+}
+
+.daily-verse-share-button svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
 .daily-verse-actions .content-button:first-child {
   border-color: #38bdf8;
   color: #0b1830;
@@ -579,7 +592,7 @@
     align-items: stretch;
   }
 
-  .daily-verse-actions .content-button {
+  .daily-verse-actions .content-button:not(.daily-verse-share-button) {
     width: 100%;
   }
 
@@ -599,40 +612,94 @@
   }
 }
 
-/* =========================================
-   DEVOTIONAL HOMEPAGE PREVIEW
-========================================= */
+/* Devotional preview within the online worship section */
 
-.devotional-preview {
-  color: white;
-  background: var(--content-navy);
-}
-
-.devotional-preview .content-container {
+.sw-online-devotional {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 30px;
-  align-items: end;
+  align-items: start;
+  padding: 25px 0 35px;
+  border-top: 1px solid rgba(255, 255, 255, .13);
+  color: #fff;
 }
 
-.devotional-preview h2,
-.devotional-preview h3 {
-  color: white;
+.sw-online-devotional h2,
+.sw-online-devotional h3 {
+  color: #fff;
 }
 
-.devotional-preview .content-eyebrow {
-  color: var(--content-blue);
+.sw-online-devotional h2 {
+  margin: 0 0 10px;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 400;
 }
 
-.devotional-preview p {
+.sw-online-devotional .content-eyebrow {
+  margin-bottom: 7px;
+  color: #38bdf8;
+}
+
+.sw-online-devotional p {
   max-width: 740px;
-  color: rgba(255,255,255,.78);
-  line-height: 1.7;
+  color: rgba(255, 255, 255, .72);
+  line-height: 1.6;
 }
 
-.devotional-preview .content-button-secondary {
-  color: white;
-  border-color: rgba(255,255,255,.35);
+.sw-online-devotional #homeDevotionalStatus {
+  margin: 0;
+  color: rgba(255, 255, 255, .72);
+}
+
+.sw-online-devotional #homeDevotionalTitle {
+  margin: 0 0 5px;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.sw-online-devotional #homeDevotionalDate {
+  margin: 0 0 8px;
+  color: rgba(255, 255, 255, .6);
+  font-size: .85rem;
+}
+
+.sw-online-devotional .devotional-prose p {
+  margin: 0 0 8px;
+}
+
+.sw-online-devotional-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding-top: 22px;
+}
+
+.sw-online-devotional .content-button-secondary {
+  color: #fff;
+  border-color: rgba(255, 255, 255, .35);
+}
+
+.sw-online-devotional .content-text-link {
+  color: #7dd3fc;
+}
+
+@media (max-width: 700px) {
+  .sw-online-devotional {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 20px 0 28px;
+  }
+
+  .sw-online-devotional-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding-top: 0;
+  }
 }
 
 /* =========================================
