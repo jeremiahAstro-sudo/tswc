@@ -3016,3 +3016,14 @@ body::-webkit-scrollbar {
     display: none;
   }
 }
+
+/* Match Stay Connected CTA text to the "Discover our story" button. */
+.sw-online-section .sw-connect-card .sw-online-button,
+.sw-online-section .sw-connect-card .sw-connect-devotional-actions .content-button {
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: inherit;
+  font-style: normal;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
