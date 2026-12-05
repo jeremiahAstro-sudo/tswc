@@ -2984,3 +2984,34 @@ body::-webkit-scrollbar {
   width: 0;
   height: 0;
 }
+
+/* Desktop-only cursor spotlight for the Stay Connected section. */
+.sw-online-section {
+  --sw-connect-pointer-x: 50%;
+  --sw-connect-pointer-y: 50%;
+}
+
+.sw-online-section .sw-connect-cursor-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--sw-connect-pointer-x) var(--sw-connect-pointer-y),
+    rgba(125, 211, 252, 0.16) 0%,
+    rgba(56, 189, 248, 0.075) 38%,
+    transparent 74%
+  );
+  transition: opacity 220ms ease;
+}
+
+.sw-online-section.sw-connect-spotlight-active .sw-connect-cursor-glow {
+  opacity: 1;
+}
+
+@media (max-width: 760px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .sw-online-section .sw-connect-cursor-glow {
+    display: none;
+  }
+}
