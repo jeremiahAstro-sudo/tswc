@@ -3039,61 +3039,96 @@ body::-webkit-scrollbar {
 }
 
 
-/* VERSE OF THE DAY — gentle motion; existing layout is preserved. */
-@keyframes dailyVerseLiftIn {
-  from { opacity: 0; transform: translate3d(0, 16px, 0); filter: blur(3px); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+
+
+/* VERSE OF THE DAY — desktop pointer interactions */
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .daily-verse-layout > div:first-child {
+    --verse-pointer-x: 50%;
+    --verse-pointer-y: 50%;
+    transition: transform .45s cubic-bezier(.2, .75, .25, 1),
+                box-shadow .45s ease,
+                border-color .35s ease;
+  }
+
+  .daily-verse-layout > div:first-child::after {
+    opacity: .65;
+    transition: opacity .4s ease, transform .65s cubic-bezier(.2, .75, .25, 1);
+  }
+
+  .daily-verse-layout > div:first-child:hover {
+    transform: translateY(-5px);
+    border-color: rgba(139, 220, 255, .32);
+    box-shadow: 0 30px 70px rgba(11, 24, 48, .2),
+                0 0 34px rgba(56, 189, 248, .12);
+  }
+
+  .daily-verse-layout > div:first-child:hover::after {
+    opacity: 1;
+    transform: translate(-8px, -10px) scale(1.04);
+  }
+
+  .daily-verse-layout > div:first-child:hover::before {
+    color: rgba(139, 220, 255, .11);
+    transition: color .4s ease, transform .5s ease;
+    transform: translateY(-5px);
+  }
+
+  .daily-verse-layout > div:first-child .daily-verse-text {
+    transition: color .35s ease, text-shadow .35s ease;
+  }
+
+  .daily-verse-layout > div:first-child:hover .daily-verse-text {
+    color: #f5fcff;
+    text-shadow: 0 0 24px rgba(139, 220, 255, .12);
+  }
+
+  .daily-verse-reflection {
+    transition: transform .45s cubic-bezier(.2, .75, .25, 1),
+                box-shadow .45s ease,
+                border-color .35s ease;
+  }
+
+  .daily-verse-reflection:hover {
+    transform: translateY(-5px);
+    border-color: rgba(56, 189, 248, .28);
+    box-shadow: 0 24px 55px rgba(11, 24, 48, .11);
+  }
+
+  .daily-verse-reflection h3::before {
+    transition: width .35s ease;
+  }
+
+  .daily-verse-reflection:hover h3::before {
+    width: 32px;
+  }
+
+  .daily-verse-actions .content-button {
+    transition: transform .25s ease, box-shadow .25s ease,
+                background-color .25s ease, color .25s ease,
+                border-color .25s ease;
+  }
+
+  .daily-verse-actions .content-button:hover,
+  .daily-verse-actions .content-button:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(56, 189, 248, .18);
+  }
+
+  .daily-verse-actions .daily-verse-share-button:hover .whatsapp-icon {
+    transform: scale(1.08);
+  }
+
+  .daily-verse-share-button .whatsapp-icon {
+    transition: transform .25s ease;
+  }
 }
-@keyframes dailyVerseAmbientDrift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: .72; }
-  50% { transform: translate3d(-12px, 10px, 0) scale(1.035); opacity: 1; }
-}
-@keyframes dailyVerseQuoteFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(7px); }
-}
-.daily-verse-section.daily-verse-is-visible::before {
-  animation: dailyVerseAmbientDrift 12s ease-in-out infinite;
-}
-.daily-verse-section.daily-verse-is-visible .daily-verse-layout > div:first-child::before {
-  animation: dailyVerseQuoteFloat 7s ease-in-out infinite;
-}
-.daily-verse-section.daily-verse-is-visible .daily-verse-layout > div:first-child,
-.daily-verse-section.daily-verse-is-visible .daily-verse-reflection {
-  animation: dailyVerseLiftIn .85s cubic-bezier(.2, .75, .25, 1) both;
-}
-.daily-verse-section.daily-verse-is-visible .daily-verse-reflection {
-  animation-delay: .16s;
-}
-.daily-verse-content-ready .daily-verse-reference,
-.daily-verse-content-ready .daily-verse-text,
-.daily-verse-content-ready .daily-verse-message,
-.daily-verse-content-ready .daily-verse-actions,
-.daily-verse-content-ready .daily-verse-reflection h3,
-.daily-verse-content-ready .daily-verse-reflection .devotional-prose {
-  animation: dailyVerseLiftIn .72s cubic-bezier(.2, .75, .25, 1) both;
-}
-.daily-verse-content-ready .daily-verse-reference { animation-delay: .12s; }
-.daily-verse-content-ready .daily-verse-text { animation-delay: .24s; }
-.daily-verse-content-ready .daily-verse-message { animation-delay: .38s; }
-.daily-verse-content-ready .daily-verse-actions { animation-delay: .5s; }
-.daily-verse-content-ready .daily-verse-reflection h3:first-of-type { animation-delay: .28s; }
-.daily-verse-content-ready .daily-verse-reflection h3:nth-of-type(2) { animation-delay: .52s; }
-.daily-verse-content-ready .daily-verse-reflection .devotional-prose:first-of-type { animation-delay: .38s; }
-.daily-verse-content-ready .daily-verse-reflection .devotional-prose:last-of-type { animation-delay: .62s; }
-@media (prefers-reduced-motion: reduce) {
-  .daily-verse-section.daily-verse-is-visible::before,
-  .daily-verse-section.daily-verse-is-visible .daily-verse-layout > div:first-child::before,
-  .daily-verse-section.daily-verse-is-visible .daily-verse-layout > div:first-child,
-  .daily-verse-section.daily-verse-is-visible .daily-verse-reflection,
-  .daily-verse-content-ready .daily-verse-reference,
-  .daily-verse-content-ready .daily-verse-text,
-  .daily-verse-content-ready .daily-verse-message,
-  .daily-verse-content-ready .daily-verse-actions,
-  .daily-verse-content-ready .daily-verse-reflection h3,
-  .daily-verse-content-ready .daily-verse-reflection .devotional-prose {
-    animation: none !important;
-    filter: none !important;
-    transform: none !important;
+
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .daily-verse-layout > div:first-child {
+    background:
+      radial-gradient(300px circle at var(--verse-pointer-x, 50%) var(--verse-pointer-y, 50%), rgba(125, 211, 252, .15), transparent 72%),
+      radial-gradient(circle at 100% 0%, rgba(56, 189, 248, .18), transparent 38%),
+      linear-gradient(135deg, #0b1830 0%, #112747 58%, #0b1830 100%);
   }
 }
