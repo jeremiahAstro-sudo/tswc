@@ -17,41 +17,27 @@
 
 .devotional-hero {
   position: relative;
-  isolation: isolate;
   min-height: 68vh;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
-  padding: 0;
+  border-radius: 0;
   color: #fff;
   background: #0b1830;
 }
 
-.devotional-hero::before,
-.devotional-hero::after {
+.devotional-hero-overlay {
   position: absolute;
   inset: 0;
-  content: "";
-}
-
-.devotional-hero::before {
-  z-index: 0;
-  background: url("../tswc-images/sermons-hero.jpeg") center / cover no-repeat;
-  transform: scale(1.03);
-  animation: aboutHeroImage 12s ease-out forwards;
-}
-
-.devotional-hero::after {
-  z-index: 1;
   background: linear-gradient(
     to bottom,
-    rgba(7, 14, 25, .48),
-    rgba(7, 14, 25, .28) 35%,
-    rgba(7, 14, 25, .88) 100%
+    rgba(7,14,25,0.48),
+    rgba(7,14,25,0.28) 35%,
+    rgba(7,14,25,0.88) 100%
   );
 }
 
-.devotional-hero-inner {
+.devotional-hero-content {
   position: relative;
   z-index: 2;
   width: 100%;
@@ -387,12 +373,12 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .devotional-hero {
     min-height: 70vh;
   }
 
-  .devotional-hero-inner {
+  .devotional-hero-content {
     padding-top: 150px;
     padding-bottom: 65px;
   }
@@ -411,10 +397,6 @@
 }
 
 @media (max-width: 520px) {
-  .devotional-hero-eyebrow {
-    margin-bottom: 22px;
-  }
-
   .devotional-hero-meta {
     gap: 9px;
     font-size: 8px;
