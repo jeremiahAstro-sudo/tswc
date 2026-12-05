@@ -26,59 +26,7 @@
   color: #fff;
   background:
     linear-gradient(90deg, rgba(5, 16, 32, .91) 0%, rgba(7, 22, 42, .78) 48%, rgba(7, 22, 42, .48) 100%),
-    url("https://images.squarespace-cdn.com/content/v1/5f09d8efc3354d1c75ab4f5a/3661d958-ae90-4955-896b-533b82b983a8/ChatGPT%2BImage%2BFeb%2B2%2C%2B2026%2C%2B02_39_13%2BPM.png") center 54% / cover no-repeat;
-}
-
-.devotional-hero::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-  background-size: 76px 76px;
-  content: "";
-  pointer-events: none;
-  mask-image: linear-gradient(90deg, transparent, #000 35%, #000 85%, transparent);
-}
-
-.devotional-hero::after {
-  position: absolute;
-  z-index: -1;
-  right: -210px;
-  bottom: -390px;
-  width: 650px;
-  height: 650px;
-  border: 1px solid rgba(125,211,252,.12);
-  border-radius: 50%;
-  box-shadow: 0 0 0 45px rgba(125,211,252,.022), 0 0 0 90px rgba(125,211,252,.016);
-  content: "";
-  pointer-events: none;
-}
-
-.devotional-hero-orb {
-  position: absolute;
-  z-index: -1;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.devotional-hero-orb-one {
-  top: 17%;
-  right: 18%;
-  width: 7px;
-  height: 7px;
-  background: #8bdcff;
-  box-shadow: 0 0 24px 8px rgba(56,189,248,.16);
-}
-
-.devotional-hero-orb-two {
-  right: 8%;
-  bottom: 22%;
-  width: 4px;
-  height: 4px;
-  background: rgba(255,255,255,.75);
-  box-shadow: 0 0 18px 6px rgba(56,189,248,.13);
+    url("../tswc-images/sermons-hero.jpeg") center 48% / cover no-repeat;
 }
 
 .devotional-hero-inner {
@@ -195,15 +143,6 @@
 .devotional-hero-archive:hover span {
   color: #0b1830;
   transform: translate(2px,-2px);
-}
-
-.devotional-hero-bottom-line {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 1px;
-  background: linear-gradient(90deg,transparent,rgba(139,220,255,.4),transparent);
 }
 
 .devotional-reading-area {
@@ -337,63 +276,6 @@
   letter-spacing: .08em;
 }
 
-.devotional-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 0 0 30px;
-  padding: 10px 0;
-  border-top: 1px solid rgba(11,24,48,.09);
-  border-bottom: 1px solid rgba(11,24,48,.09);
-}
-
-.devotional-toolbar-group {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.devotional-toolbar-label {
-  margin-right: 4px;
-  color: #87919c;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-
-.devotional-tool-button {
-  display: inline-flex;
-  min-height: 32px;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 10px;
-  border: 1px solid rgba(11,24,48,.12);
-  border-radius: 999px;
-  color: #344457;
-  background: transparent;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: color .2s ease, background .2s ease, border-color .2s ease;
-}
-
-.devotional-tool-button:hover {
-  border-color: #38bdf8;
-  color: #0b1830;
-  background: rgba(56,189,248,.07);
-}
-
-.devotional-tool-button:disabled {
-  opacity: .4;
-  cursor: not-allowed;
-}
-
-.devotional-tool-button:focus-visible,
 .devotional-hero-archive:focus-visible,
 .devotional-bottom-link:focus-visible {
   outline: 3px solid rgba(56,189,248,.45);
@@ -429,13 +311,16 @@
   color: #344c62;
 }
 
-.devotional-featured-image {
-  display: block;
-  width: 100%;
-  max-height: 390px;
-  margin: 0 0 28px;
-  border-radius: 8px;
-  object-fit: cover;
+.devotional-article-section {
+  margin-bottom: 28px;
+}
+
+.devotional-article-section h3 {
+  margin: 0 0 10px;
+  color: #0b1830;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 400;
 }
 
 .devotional-scripture {
@@ -497,15 +382,46 @@
   background: #0b1830;
 }
 
+.devotional-whatsapp-share {
+  width: 46px;
+  height: 46px;
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: #168c4a;
+}
+
+.devotional-whatsapp-share:hover {
+  border-color: #116d3a;
+  background: #116d3a;
+}
+
+.devotional-whatsapp-share svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.4;
+}
+
+.devotional-whatsapp-share svg path + path {
+  fill: currentColor;
+  stroke: none;
+}
+
 @keyframes devotionalSpin {
   to { transform: rotate(360deg); }
 }
 
 /* Keep the desktop and mobile navigation mutually exclusive on this page. */
 @media (min-width: 951px) {
-  .devotional-page .desktop-nav { display: flex !important; }
-  .devotional-page .mobile-menu { display: none !important; }
-  .devotional-page .mobile-nav {
+  .devotional-page #heroNav .desktop-nav { display: flex !important; }
+  .devotional-page #heroNav #mobileMenuButton { display: none !important; }
+  .devotional-page #heroNav #mobileNav {
     display: none !important;
     visibility: hidden !important;
     opacity: 0 !important;
@@ -514,12 +430,11 @@
 }
 
 @media (max-width: 950px) {
-  .devotional-page .desktop-nav { display: none !important; }
-  .devotional-page .mobile-menu { display: inline-flex !important; }
-  .devotional-page .mobile-nav:not(.active) {
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
+  .devotional-page #heroNav .desktop-nav { display: none !important; }
+  .devotional-page #heroNav #mobileMenuButton { display: inline-flex !important; }
+  .devotional-page #heroNav #mobileNav { display: block; }
+  .devotional-page #heroNav #mobileNav:not(.active) {
+    display: none !important;
   }
 }
 
@@ -596,14 +511,6 @@
     font-size: clamp(2rem, 9.5vw, 2.8rem);
   }
 
-  .devotional-toolbar {
-    align-items: flex-start;
-  }
-
-  .devotional-toolbar-group {
-    width: 100%;
-  }
-
   .devotional-article-reading {
     font-size: var(--devotional-reading-size);
     line-height: 1.85;
@@ -616,6 +523,10 @@
 
   .devotional-bottom-link {
     width: 100%;
+  }
+
+  .devotional-article-footer .devotional-whatsapp-share {
+    width: 46px;
   }
 }
 
@@ -635,7 +546,6 @@
   .swc-footer,
   .devotional-hero,
   .devotional-breadcrumb,
-  .devotional-toolbar,
   .devotional-article-footer {
     display: none !important;
   }

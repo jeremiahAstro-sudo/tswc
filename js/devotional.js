@@ -12,50 +12,6 @@
     return window.TSWCContent.element(tag, className, text);
   }
 
-  function countWords(value) {
-    return String(value || "").trim().split(/\s+/).filter(Boolean).length;
-  }
-
-  function addButton(group, label, action, ariaLabel) {
-    var button = make("button", "devotional-tool-button", label);
-    button.type = "button";
-    if (ariaLabel) button.setAttribute("aria-label", ariaLabel);
-    button.addEventListener("click", action);
-    group.appendChild(button);
-    return button;
-  }
-
-  function copyText(value, button, successLabel) {
-    var original = button.textContent;
-    function success() {
-      button.textContent = successLabel || "Copied";
-      window.setTimeout(function () { button.textContent = original; }, 1800);
-    }
-    function fallback() {
-      var field = document.createElement("textarea");
-      field.value = value;
-      field.setAttribute("readonly", "");
-      field.style.position = "fixed";
-      field.style.opacity = "0";
-      document.body.appendChild(field);
-      field.select();
-      try {
-        if (document.execCommand("copy")) success();
-        else button.textContent = "Copy unavailable";
-      } catch (error) {
-        button.textContent = "Copy unavailable";
-      }
-      field.remove();
-      window.setTimeout(function () { button.textContent = original; }, 1800);
-    }
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(value).then(success).catch(fallback);
-    } else {
-      fallback();
-    }
-  }
-
   function appendArticleText(target, value) {
     if (!String(value || "").trim()) return;
     var block = make("div", "devotional-article-copy");
@@ -63,38 +19,84 @@
     target.appendChild(block);
   }
 
+  function appendSection(target, title, value) {
+    if (!String(value || "").trim()) return;
+    var section = make("section", "devotional-article-section");
+    section.appendChild(make("h3", "", title));
+    appendArticleText(section, value);
+    target.appendChild(section);
+  }
+
+  function shareText(data) {
+    return [
+      data.Title,
+      [window.TSWCContent.dateLabel(data.Publish_Date), data.Author, data.Bible_Reference]
+        .filter(Boolean).join(" · "),
+      ["Bible passage", data.Bible_Text],
+      ["Introduction", data.Introduction],
+      ["Today's reflection", data.Main_Content],
+      ["Key lesson", data.Key_Lesson],
+      ["Reflection questions", data.Reflection_Questions],
+      ["Prayer point", data.Prayer_Point]
+    ].filter(function (part) {
+      return Array.isArray(part) ? String(part[1] || "").trim() : String(part || "").trim();
+    }).map(function (part) {
+      return Array.isArray(part) ? part[0] + "\n" + part[1] : part;
+    }).join("\n\n");
+  }
+
   function show(data) {
-    content.replaceChildren();
-    var header = window.TSWCContent.element("header", "devotional-article-header");
-    header.appendChild(window.TSWCContent.element("p", "content-eyebrow", "Daily Devotional"));
-    header.appendChild(window.TSWCContent.element("h1", "", data.Title || ""));
-    header.appendChild(window.TSWCContent.element("p", "devotional-byline",
-      [window.TSWCContent.dateLabel(data.Publish_Date), data.Author].filter(Boolean).join(" · ")));
-    header.appendChild(window.TSWCContent.element("p", "devotional-reference", data.Bible_Reference || ""));
-    content.appendChild(header);
+    article.replaceChildren();
 
-    var imageUrl = window.TSWCContent.safeLink(data.Featured_Image);
-    if (imageUrl) {
-      var image = document.createElement("img");
-      image.className = "devotional-featured-image";
-      image.src = imageUrl;
-      image.alt = "";
-      image.loading = "lazy";
-      content.appendChild(image);
+    var header = make("header", "devotional-article-heading");
+    header.appendChild(make("p", "devotional-article-kicker", "Daily Devotional"));
+    header.appendChild(make("h2", "", data.Title || ""));
+    var byline = make("p", "devotional-article-byline");
+    [window.TSWCContent.dateLabel(data.Publish_Date), data.Author]
+      .filter(Boolean)
+      .forEach(function (value) {
+        byline.appendChild(make("span", "", value));
+      });
+    if (byline.childNodes.length) header.appendChild(byline);
+    if (data.Bible_Reference) {
+      header.appendChild(make("p", "devotional-article-reference", data.Bible_Reference));
     }
-    paragraph(content, "Bible passage", data.Bible_Text);
-    paragraph(content, "Introduction", data.Introduction);
-    paragraph(content, "Today's reflection", data.Main_Content);
-    paragraph(content, "Key lesson", data.Key_Lesson);
-    paragraph(content, "Reflection questions", data.Reflection_Questions);
-    paragraph(content, "Prayer point", data.Prayer_Point);
+    article.appendChild(header);
 
-    var share = window.TSWCContent.element("a", "content-button content-button-secondary", "Share on WhatsApp");
-    share.href = window.TSWCContent.shareUrl(data.Title + " — " + data.Bible_Reference);
+    var reading = make("div", "devotional-article-reading");
+    if (String(data.Bible_Text || "").trim()) {
+      var scripture = make("blockquote", "devotional-scripture");
+      appendArticleText(scripture, data.Bible_Text);
+      if (data.Bible_Reference) scripture.appendChild(make("cite", "", data.Bible_Reference));
+      reading.appendChild(scripture);
+    }
+    appendSection(reading, "Introduction", data.Introduction);
+    appendSection(reading, "Today's reflection", data.Main_Content);
+    appendSection(reading, "Key lesson", data.Key_Lesson);
+    appendSection(reading, "Reflection questions", data.Reflection_Questions);
+    appendSection(reading, "Prayer point", data.Prayer_Point);
+
+    var footer = make("footer", "devotional-article-footer");
+    var share = make("a", "devotional-bottom-link devotional-whatsapp-share");
+    share.setAttribute("aria-label", "Share full devotional on WhatsApp");
+    share.title = "Share full devotional on WhatsApp";
+    var icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("aria-hidden", "true");
+    icon.setAttribute("focusable", "false");
+    var bubble = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    bubble.setAttribute("d", "M12 2.25a9.72 9.72 0 0 0-8.3 14.78L2.4 21.6l4.7-1.23A9.72 9.72 0 1 0 12 2.25Z");
+    var phone = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    phone.setAttribute("d", "M8.25 7.65c-.2-.45-.42-.46-.61-.47h-.52c-.18 0-.47.07-.72.34s-.95.93-.95 2.27 1 2.64 1.14 2.82 1.93 3.09 4.77 4.2c2.35.92 2.83.74 3.34.69s1.64-.67 1.87-1.32.23-1.2.16-1.32-.26-.19-.55-.33-1.65-.82-1.9-.91-.45-.14-.64.14-.73.91-.89 1.09-.33.2-.61.07a7.63 7.63 0 0 1-2.24-1.38 8.4 8.4 0 0 1-1.55-1.93c-.16-.28-.02-.43.12-.57.13-.12.28-.33.42-.49.14-.17.19-.28.28-.47.1-.18.05-.35-.02-.49s-.64-1.55-.9-2.12Z");
+    icon.append(bubble, phone);
+    share.appendChild(icon);
+    share.href = window.TSWCContent.shareUrl(shareText(data));
     share.target = "_blank";
     share.rel = "noopener noreferrer";
-    content.appendChild(share);
-    content.hidden = false;
+    footer.appendChild(share);
+    reading.appendChild(footer);
+    article.appendChild(reading);
+    article.hidden = false;
     status.hidden = true;
   }
 
