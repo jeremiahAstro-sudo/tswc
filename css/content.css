@@ -2998,12 +2998,13 @@ body::-webkit-scrollbar {
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(
-    280px circle at var(--sw-connect-pointer-x) var(--sw-connect-pointer-y),
-    rgba(125, 211, 252, 0.16) 0%,
-    rgba(56, 189, 248, 0.075) 38%,
-    transparent 74%
+    360px circle at var(--sw-connect-pointer-x) var(--sw-connect-pointer-y),
+    rgba(125, 211, 252, 0.21) 0%,
+    rgba(56, 189, 248, 0.10) 35%,
+    rgba(56, 189, 248, 0.035) 62%,
+    transparent 100%
   );
-  transition: opacity 220ms ease;
+  transition: opacity 280ms ease;
 }
 
 .sw-online-section.sw-connect-spotlight-active .sw-connect-cursor-glow {
