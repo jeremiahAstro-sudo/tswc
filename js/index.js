@@ -1658,3 +1658,42 @@ document.addEventListener(
 
     updateMobileConnectImage();
   })();
+
+/* Desktop-only cursor spotlight, scoped to the Stay Connected section. */
+(function () {
+  "use strict";
+
+  var section = document.querySelector(".sw-online-section");
+  if (!section) return;
+
+  var desktopPointer = window.matchMedia(
+    "(min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+  );
+
+  if (!desktopPointer.matches) return;
+
+  var glow = document.createElement("div");
+  glow.className = "sw-connect-cursor-glow";
+  glow.setAttribute("aria-hidden", "true");
+  section.insertBefore(glow, section.firstChild);
+
+  section.addEventListener("pointerenter", function (event) {
+    if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+    section.classList.add("sw-connect-spotlight-active");
+  });
+
+  section.addEventListener("pointermove", function (event) {
+    if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+
+    var bounds = section.getBoundingClientRect();
+    var x = event.clientX - bounds.left;
+    var y = event.clientY - bounds.top;
+
+    section.style.setProperty("--sw-connect-pointer-x", x + "px");
+    section.style.setProperty("--sw-connect-pointer-y", y + "px");
+  });
+
+  section.addEventListener("pointerleave", function () {
+    section.classList.remove("sw-connect-spotlight-active");
+  });
+})();
