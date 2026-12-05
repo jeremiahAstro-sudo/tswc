@@ -77,6 +77,9 @@
     appendSection(reading, "Prayer point", data.Prayer_Point);
 
     var footer = make("footer", "devotional-article-footer");
+    var archive = make("a", "devotional-bottom-link", "Explore the archive");
+    archive.href = "devotional-archive.html";
+    footer.appendChild(archive);
     var share = make("a", "devotional-bottom-link devotional-whatsapp-share");
     share.setAttribute("aria-label", "Share full devotional on WhatsApp");
     share.title = "Share full devotional on WhatsApp";
