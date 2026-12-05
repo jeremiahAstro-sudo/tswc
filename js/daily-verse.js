@@ -15,6 +15,29 @@
   var reflectionPanel = document.getElementById("dailyVerseReflectionPanel");
   var currentVerse = null;
 
+  var verseSection = panel.closest(".daily-verse-section");
+  var motionAllowed = !window.matchMedia ||
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function revealVerseSection() {
+    if (!verseSection || !motionAllowed) return;
+    if (!("IntersectionObserver" in window)) {
+      verseSection.classList.add("daily-verse-is-visible");
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          verseSection.classList.add("daily-verse-is-visible");
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.18 });
+    observer.observe(verseSection);
+  }
+
+  revealVerseSection();
+
   function showState(text, isError) {
     status.textContent = text;
     status.hidden = false;
@@ -43,6 +66,10 @@
     reflectionPanel.hidden = false;
     panel.hidden = false;
     actions.hidden = false;
+    if (motionAllowed) {
+      panel.classList.add("daily-verse-content-ready");
+      reflectionPanel.classList.add("daily-verse-content-ready");
+    }
   }).catch(function (error) {
     showState(error.message || "We could not load today's verse. Please try again later.", true);
     console.error("Daily verse could not be loaded:", error);
