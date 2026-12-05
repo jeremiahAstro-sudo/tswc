@@ -2808,3 +2808,179 @@
     max-width: 100%;
   }
 }
+
+
+/* =========================================================
+   STAY CONNECTED — FINAL COMPACT PASS
+   Match CTA typography to the desktop navigation and reduce
+   the overall section footprint without changing its content.
+========================================================= */
+.sw-online-section {
+  padding-top: clamp(38px, 4.4vw, 54px);
+  padding-bottom: clamp(40px, 4.6vw, 58px);
+}
+
+.sw-connect-container {
+  width: min(1040px, calc(100% - 48px));
+}
+
+.sw-connect-intro {
+  margin-bottom: clamp(22px, 2.6vw, 30px);
+}
+
+.sw-connect-intro h2 {
+  font-size: clamp(1.8rem, 3.1vw, 2.55rem);
+  line-height: 1.1;
+}
+
+.sw-connect-intro > p:last-child {
+  max-width: 600px;
+  margin-top: 10px;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.sw-connect-cards {
+  max-width: 1000px;
+  margin-right: auto;
+  margin-left: auto;
+  gap: clamp(14px, 1.7vw, 18px);
+}
+
+.sw-connect-card {
+  min-height: 238px;
+  padding: clamp(20px, 2.2vw, 27px);
+  border-radius: 16px;
+}
+
+.sw-connect-card-eyebrow {
+  margin-bottom: 10px;
+  font-size: .66rem;
+}
+
+.sw-connect-card h3 {
+  font-size: clamp(1.4rem, 1.8vw, 1.7rem);
+  line-height: 1.18;
+}
+
+.sw-connect-card-worship > p:not(.sw-connect-card-eyebrow) {
+  margin-top: 10px;
+  font-size: .88rem;
+  line-height: 1.58;
+}
+
+.sw-connect-devotional-status {
+  margin-top: 6px;
+  font-size: .88rem;
+  line-height: 1.55;
+}
+
+.sw-connect-devotional-content .devotional-prose {
+  margin-top: 8px;
+  font-size: .86rem;
+  line-height: 1.55;
+}
+
+.sw-connect-devotional-actions {
+  gap: 8px;
+  padding-top: 16px;
+}
+
+/* Match the homepage navigation: Arial, 12px, medium, uppercase,
+   and the same wide letter spacing. */
+.sw-connect-card .sw-online-button,
+.sw-connect-card .sw-connect-devotional-actions .content-button {
+  min-height: 35px;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: .18em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.sw-connect-card .sw-online-arrow {
+  font-size: .8rem;
+}
+
+@media (max-width: 900px) {
+  .sw-connect-card {
+    min-height: 225px;
+    padding: 22px;
+  }
+}
+
+@media (max-width: 760px) {
+  .sw-online-section {
+    padding: 38px 0 42px;
+  }
+
+  .sw-connect-intro {
+    margin-bottom: 22px;
+  }
+
+  .sw-connect-cards {
+    gap: 13px;
+  }
+
+  .sw-connect-card {
+    min-height: 0;
+    padding: 21px;
+  }
+
+  .sw-connect-card .sw-online-button {
+    margin-top: 18px;
+  }
+
+  .sw-connect-devotional-actions {
+    padding-top: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sw-online-section {
+    padding: 34px 0 38px;
+  }
+
+  .sw-connect-container {
+    width: calc(100% - 32px);
+  }
+
+  .sw-connect-intro h2 {
+    font-size: clamp(1.7rem, 7.4vw, 2.05rem);
+  }
+
+  .sw-connect-card {
+    padding: 19px 18px;
+    border-radius: 14px;
+  }
+
+  .sw-connect-devotional-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sw-connect-card .sw-connect-devotional-actions .content-button {
+    width: auto;
+    max-width: 100%;
+  }
+}
+
+/* Keep page scrolling fully functional while hiding the browser scrollbar. */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
