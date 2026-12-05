@@ -1751,3 +1751,446 @@
     animation: none;
   }
 }
+
+
+/* =========================================================
+   TSWC HOMEPAGE — SECTION RHYTHM & CARD HARMONISATION
+   CSS-only refinement. Keeps all existing markup and logic.
+========================================================= */
+
+/* Give the Verse section enough breathing room to sit naturally
+   between the hero and the Gather chapter. */
+.daily-verse-section {
+  padding: clamp(48px, 5.5vw, 72px) 24px;
+  border-top-color: rgba(11, 24, 48, 0.07);
+}
+
+.daily-verse-layout {
+  gap: clamp(16px, 2.2vw, 26px);
+  align-items: stretch;
+}
+
+.daily-verse-layout > div:first-child {
+  min-height: 100%;
+  padding: clamp(24px, 3vw, 38px);
+  border-radius: 16px;
+}
+
+.daily-verse-reflection {
+  padding: clamp(22px, 2.5vw, 30px);
+  border-radius: 16px;
+}
+
+/* The first chapter now follows the Verse section with a measured,
+   consistent top margin rather than a large visual jump. */
+.sw-chapter-gather {
+  padding-top: clamp(68px, 7vw, 96px);
+}
+
+.sw-chapter-gather .sw-chapter-header,
+.sw-chapter-connect .sw-chapter-header {
+  grid-template-columns: minmax(150px, 0.3fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  margin-bottom: clamp(38px, 4.5vw, 64px);
+}
+
+.sw-chapter-gather .sw-chapter-intro {
+  max-width: 760px;
+}
+
+.sw-chapter-gather .sw-chapter-intro h2 {
+  font-size: clamp(2.2rem, 4.3vw, 4rem);
+  line-height: 1.06;
+}
+
+.sw-chapter-gather .sw-chapter-intro p {
+  max-width: 620px;
+  margin-top: clamp(16px, 2vw, 22px);
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  line-height: 1.7;
+}
+
+/* Worship and devotional are presented as one coordinated feature
+   area while retaining their distinct light/dark identities. */
+.sw-online-section,
+.sw-online-section * {
+  box-sizing: border-box;
+}
+
+.sw-online-section {
+  padding: clamp(64px, 7vw, 92px) 0 clamp(72px, 7.5vw, 100px);
+  border-top: 1px solid rgba(125, 211, 252, 0.12);
+  background: linear-gradient(
+    180deg,
+    #0a1424 0%,
+    #0b1830 30%,
+    #0b1830 100%
+  );
+}
+
+.sw-online-container {
+  width: min(1120px, calc(100% - 48px));
+  max-width: 1120px;
+  padding: 0;
+}
+
+.sw-connect-intro {
+  max-width: 760px;
+  margin: 0 auto clamp(34px, 4.5vw, 52px);
+  text-align: center;
+}
+
+.sw-connect-eyebrow,
+.sw-connect-card-eyebrow {
+  margin: 0 0 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.sw-connect-intro h2 {
+  max-width: 19ch;
+  margin: 0 auto;
+  color: #fff;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.sw-connect-intro > p:last-child {
+  max-width: 620px;
+  margin: 16px auto 0;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.sw-connect-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 28px);
+  align-items: stretch;
+}
+
+.sw-connect-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 310px;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  padding: clamp(28px, 3vw, 40px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 18px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.13);
+}
+
+.sw-connect-card::before {
+  position: absolute;
+  top: 0;
+  left: 30px;
+  width: 64px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: #38bdf8;
+  content: "";
+  pointer-events: none;
+}
+
+.sw-connect-card-eyebrow {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.sw-connect-card-worship {
+  border-color: rgba(125, 211, 252, 0.2);
+  background: linear-gradient(145deg, #173a4b 0%, #102b3c 68%, #0d2235 100%);
+  color: #fff;
+}
+
+.sw-connect-card-devotional {
+  border-color: rgba(11, 24, 48, 0.1);
+  background: linear-gradient(145deg, #fff 0%, #f3f7f8 100%);
+  color: #263444;
+}
+
+.sw-connect-card h3 {
+  max-width: 23ch;
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(1.55rem, 2vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.sw-connect-card-worship h3 {
+  color: #fff;
+}
+
+.sw-connect-card-worship > p:not(.sw-connect-card-eyebrow) {
+  max-width: 43ch;
+  margin: 14px 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.sw-connect-card-devotional .sw-connect-card-eyebrow {
+  color: #0876a7;
+}
+
+.sw-connect-card-devotional h3,
+.sw-connect-card-devotional .sw-connect-devotional-content #homeDevotionalTitle {
+  color: #0b1830;
+}
+
+.sw-connect-devotional-status {
+  max-width: 44ch;
+  margin: 12px 0 0;
+  color: #4b5968;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.sw-connect-devotional-content {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.sw-connect-devotional-content #homeDevotionalTitle {
+  margin: 0;
+}
+
+.sw-connect-devotional-content #homeDevotionalDate {
+  margin: 8px 0 12px;
+  color: #667383;
+  font-size: 0.86rem;
+}
+
+.sw-connect-devotional-content .devotional-prose {
+  color: #4b5968;
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.sw-connect-devotional-content .devotional-prose p {
+  margin: 0;
+  line-height: inherit;
+}
+
+/* Keep all three calls to action visually related and equally usable. */
+.sw-connect-card .sw-online-button,
+.sw-connect-card .sw-connect-devotional-actions .content-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border: 1px solid #38bdf8;
+  border-radius: 999px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.sw-connect-card .sw-online-button {
+  gap: 10px;
+  margin-top: auto;
+  align-self: flex-start;
+  color: #0b1830;
+  background: #38bdf8;
+}
+
+.sw-connect-card .sw-online-button:hover,
+.sw-connect-card .sw-online-button:focus-visible {
+  border-color: #fff;
+  color: #0b1830;
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.sw-connect-card .sw-online-arrow {
+  font-size: 16px;
+}
+
+.sw-connect-devotional-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 26px;
+}
+
+.sw-connect-card .sw-connect-devotional-actions .content-button {
+  color: #0b1830;
+  background: #38bdf8;
+}
+
+.sw-connect-card .sw-connect-devotional-actions .content-button:hover,
+.sw-connect-card .sw-connect-devotional-actions .content-button:focus-visible {
+  border-color: #0b1830;
+  color: #fff;
+  background: #0b1830;
+  transform: translateY(-1px);
+}
+
+.sw-connect-card .sw-connect-devotional-actions .content-button-secondary {
+  border-color: rgba(11, 24, 48, 0.22);
+  color: #0b1830;
+  background: transparent;
+}
+
+.sw-connect-card .sw-connect-devotional-actions .content-button-secondary:hover,
+.sw-connect-card .sw-connect-devotional-actions .content-button-secondary:focus-visible {
+  border-color: #0b1830;
+  color: #fff;
+  background: #0b1830;
+}
+
+.sw-connect-card .sw-online-button:focus-visible,
+.sw-connect-card .sw-connect-devotional-actions a:focus-visible {
+  outline: 3px solid #7dd3fc;
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .sw-chapter-gather .sw-chapter-header,
+  .sw-chapter-connect .sw-chapter-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .sw-chapter-gather .sw-chapter-header {
+    margin-bottom: 42px;
+  }
+}
+
+@media (max-width: 760px) {
+  .sw-online-section {
+    padding: 54px 0 62px;
+  }
+
+  .sw-online-container {
+    width: calc(100% - 40px);
+  }
+
+  .sw-connect-intro {
+    margin-bottom: 30px;
+  }
+
+  .sw-connect-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .sw-connect-card {
+    min-height: 0;
+    padding: 28px;
+  }
+
+  .sw-connect-card .sw-online-button {
+    margin-top: 26px;
+  }
+
+  .sw-connect-devotional-actions {
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .daily-verse-section {
+    padding: 36px 16px 40px;
+  }
+
+  .daily-verse-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .daily-verse-layout > div:first-child {
+    min-height: 0;
+    padding: 24px 22px;
+  }
+
+  .daily-verse-reflection {
+    padding: 22px;
+  }
+
+  .sw-chapter-gather {
+    padding-top: 72px;
+  }
+
+  .sw-chapter-gather .sw-chapter-header,
+  .sw-chapter-connect .sw-chapter-header {
+    gap: 18px;
+    margin-bottom: 38px;
+  }
+
+  .sw-chapter-gather .sw-chapter-intro h2 {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+}
+
+@media (max-width: 420px) {
+  .daily-verse-section {
+    padding: 32px 16px 36px;
+  }
+
+  .daily-verse-layout > div:first-child {
+    padding: 22px 18px;
+  }
+
+  .daily-verse-reflection {
+    padding: 19px;
+  }
+
+  .sw-chapter-gather {
+    padding-top: 64px;
+  }
+
+  .sw-online-container {
+    width: calc(100% - 32px);
+  }
+
+  .sw-connect-intro h2 {
+    font-size: clamp(1.85rem, 8vw, 2.35rem);
+  }
+
+  .sw-connect-card {
+    padding: 24px 22px;
+  }
+
+  .sw-connect-devotional-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sw-connect-card .sw-connect-devotional-actions .content-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-connect-card .sw-online-button,
+  .sw-connect-card .sw-connect-devotional-actions .content-button {
+    transition: none;
+  }
+}
