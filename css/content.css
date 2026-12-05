@@ -711,7 +711,7 @@
 .sw-connect-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  gap: 24px;
   align-items: stretch;
 }
 
@@ -723,6 +723,10 @@
   padding: clamp(24px, 3vw, 36px);
   border: 1px solid rgba(255, 255, 255, .12);
   border-radius: 12px;
+}
+
+.sw-connect-card-eyebrow {
+  margin-bottom: 10px;
 }
 
 .sw-connect-card-worship {
@@ -739,10 +743,10 @@
 .sw-connect-card h3 {
   margin: 0;
   font-family: Fraunces, Georgia, serif;
-  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
   font-weight: 400;
   letter-spacing: -.02em;
-  line-height: 1.2;
+  line-height: 1.22;
 }
 
 .sw-connect-card-worship h3 {
@@ -750,7 +754,7 @@
 }
 
 .sw-connect-card-worship > p:not(.sw-connect-card-eyebrow) {
-  margin: 12px 0 22px;
+  margin: 12px 0 0;
   color: rgba(255, 255, 255, .76);
   font-size: .96rem;
   line-height: 1.65;
@@ -813,14 +817,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
+  gap: 10px;
   margin-top: auto;
-  padding-top: 22px;
-}
-
-.sw-connect-devotional-actions .content-text-link {
-  margin: 0;
-  color: #0876a7;
+  padding-top: 24px;
 }
 
 @media (max-width: 760px) {
@@ -840,6 +839,10 @@
   .sw-connect-card {
     padding: 24px;
   }
+
+  .sw-connect-devotional-actions {
+    padding-top: 20px;
+  }
 }
 
 @media (max-width: 420px) {
@@ -858,6 +861,7 @@
   .sw-connect-devotional-actions {
     align-items: flex-start;
     flex-direction: column;
+    gap: 10px;
   }
 }
 
