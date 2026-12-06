@@ -797,10 +797,37 @@
       elements.button.getBoundingClientRect().bottom;
   }
 
-  function boundedBellTop(top) {
+  function bellTopBounds() {
     var buttonHeight = elements.button.getBoundingClientRect().height;
-    var maxTop = Math.max(8, bellViewportHeight() - buttonHeight - 8);
-    return Math.max(8, Math.min(maxTop, top));
+    var viewportHeight = bellViewportHeight();
+    var maxTop = Math.max(8, viewportHeight - buttonHeight - 8);
+    var navigation = document.querySelector(
+      ".hero-nav, .content-site-header"
+    );
+    var navigationBottom = navigation
+      ? Math.max(0, navigation.getBoundingClientRect().bottom)
+      : 0;
+    var mobileNavigation = document.querySelector(".mobile-nav.active");
+
+    if (mobileNavigation) {
+      navigationBottom = Math.max(
+        navigationBottom,
+        mobileNavigation.getBoundingClientRect().bottom
+      );
+    }
+
+    var minTop = Math.max(80, navigationBottom + 12);
+    minTop = Math.min(minTop, maxTop);
+
+    return {
+      min: minTop,
+      max: maxTop
+    };
+  }
+
+  function boundedBellTop(top) {
+    var bounds = bellTopBounds();
+    return Math.max(bounds.min, Math.min(bounds.max, top));
   }
 
   function setBellTop(top, persist) {
@@ -854,8 +881,9 @@
         startY: event.clientY,
         startTop: elements.button.getBoundingClientRect().top,
         lastTop: elements.button.getBoundingClientRect().top,
+        axis: null,
         recognized: false,
-        movedUp: false
+        movedVertically: false
       };
 
       if (elements.button.setPointerCapture) {
@@ -875,6 +903,9 @@
 
       if (!gesture.recognized) {
         gesture.recognized = true;
+        gesture.axis = Math.abs(deltaY) > Math.abs(deltaX)
+          ? "vertical"
+          : "horizontal";
         suppressNextClick = true;
         if (elements.button.setPointerCapture) {
           elements.button.setPointerCapture(gesture.pointerId);
@@ -883,8 +914,8 @@
 
       if (event.cancelable) event.preventDefault();
 
-      if (Math.abs(deltaY) >= Math.abs(deltaX) && deltaY < 0) {
-        gesture.movedUp = true;
+      if (gesture.axis === "vertical") {
+        gesture.movedVertically = true;
         gesture.lastTop = setBellTop(gesture.startTop + deltaY, false);
       }
     });
@@ -892,7 +923,7 @@
     function finishGesture(event) {
       if (!gesture || (event && event.pointerId !== gesture.pointerId)) return;
 
-      if (gesture.recognized && gesture.movedUp) {
+      if (gesture.recognized && gesture.movedVertically) {
         setBellTop(gesture.lastTop, true);
       }
 
