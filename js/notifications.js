@@ -5,12 +5,16 @@
   if (!window.TSWC_API || !window.TSWCContent) return;
 
   var readKey = "tswc-read-announcements-v1";
-  var seenPriorityKey = "tswc-seen-urgent-announcements-v1";
+  var seenPriorityKey = "tswc-dismissed-priority-announcements-v2";
   var pollIntervalMs = 120000;
+  var priorityPreviewDurationMs = 120000;
 
   var activeAnnouncements = [];
   var read = [];
-  var shownPriorityIds = Object.create(null);
+  var priorityQueue = [];
+  var queuedPriorityIds = Object.create(null);
+  var activePriorityId = "";
+  var priorityPreviewTimer = null;
   var reportedDuplicateIds = Object.create(null);
   var elements = null;
   var opener = null;
@@ -360,9 +364,12 @@
       return String(item.Announcement_ID) === id;
     })[0];
     if (announcement && isHighPriority(announcement)) {
-      var seen = readIds(seenPriorityKey);
-      if (seen.indexOf(id) === -1) seen.push(id);
-      saveIds(seenPriorityKey, seen);
+      removeQueuedPriority(id);
+      if (activePriorityId === id) {
+        finishPriorityPreview(id, true);
+      } else {
+        saveHandledPriorityId(id);
+      }
     }
 
     trackActivity("announcement_read", id);
@@ -378,18 +385,15 @@
 
     saveIds(readKey, read);
 
-    // Keep acknowledged high-priority items from appearing as previews.
-    var seen = readIds(seenPriorityKey);
-
     activeAnnouncements.filter(isHighPriority).forEach(function (item) {
       var id = String(item.Announcement_ID);
-
-      if (seen.indexOf(id) === -1) {
-        seen.push(id);
-      }
+      removeQueuedPriority(id);
+      saveHandledPriorityId(id);
     });
 
-    saveIds(seenPriorityKey, seen);
+    if (activePriorityId && isRead({ Announcement_ID: activePriorityId })) {
+      finishPriorityPreview(activePriorityId, true);
+    }
 
     renderAnnouncements();
     updateBadge();
@@ -585,82 +589,163 @@
     return (lastSpace > 160 ? shortened.slice(0, lastSpace) : shortened) + "…";
   }
 
-  function dismissPriorityPreview(showNext) {
-    if (!elements.preview.hidden) {
-      elements.preview.hidden = true;
-      elements.preview.removeAttribute("data-announcement-id");
+  function saveHandledPriorityId(id) {
+    var handled = readIds(seenPriorityKey);
+    if (handled.indexOf(id) !== -1) return;
+
+    handled.push(id);
+    saveIds(seenPriorityKey, handled);
+  }
+
+  function removeQueuedPriority(id) {
+    priorityQueue = priorityQueue.filter(function (queuedId) {
+      return queuedId !== id;
+    });
+    delete queuedPriorityIds[id];
+  }
+
+  function enqueuePriorityAnnouncements() {
+    var handled = readIds(seenPriorityKey);
+
+    activeAnnouncements.forEach(function (item) {
+      var id = String(item.Announcement_ID);
+      if (!isHighPriority(item) || !isActive(item) ||
+          handled.indexOf(id) !== -1 ||
+          id === activePriorityId ||
+          queuedPriorityIds[id]) {
+        return;
+      }
+
+      priorityQueue.push(id);
+      queuedPriorityIds[id] = true;
+    });
+  }
+
+  function reconcilePriorityAnnouncements() {
+    var eligible = Object.create(null);
+
+    activeAnnouncements.forEach(function (item) {
+      if (isHighPriority(item) && isActive(item)) {
+        eligible[String(item.Announcement_ID)] = true;
+      }
+    });
+
+    priorityQueue = priorityQueue.filter(function (id) {
+      if (eligible[id]) return true;
+      delete queuedPriorityIds[id];
+      return false;
+    });
+
+    if (activePriorityId && !eligible[activePriorityId]) {
+      finishPriorityPreview(activePriorityId, false);
     }
 
-    if (showNext) showPriorityPreview();
+    enqueuePriorityAnnouncements();
+    showPriorityPreview();
+  }
+
+  function finishPriorityPreview(id, markHandled) {
+    if (id !== activePriorityId) return;
+
+    if (priorityPreviewTimer !== null) {
+      window.clearTimeout(priorityPreviewTimer);
+      priorityPreviewTimer = null;
+    }
+
+    if (markHandled) saveHandledPriorityId(id);
+
+    activePriorityId = "";
+    elements.preview.hidden = true;
+    elements.preview.removeAttribute("data-announcement-id");
+    showPriorityPreview();
   }
 
   function hidePriorityPreview() {
-    dismissPriorityPreview(false);
+    elements.preview.hidden = true;
   }
 
   function showPriorityPreview() {
-    if (!elements || !elements.panel.hidden || !elements.preview.hidden) return;
+    if (!elements || !elements.panel.hidden) return;
 
-    var seen = readIds(seenPriorityKey);
+    if (activePriorityId) {
+      elements.preview.hidden = false;
+      return;
+    }
 
-    var announcement = activeAnnouncements.filter(function (item) {
-      var id = String(item.Announcement_ID);
-      return isHighPriority(item) &&
-        isActive(item) &&
-        seen.indexOf(id) === -1 &&
-        !shownPriorityIds[id];
+    while (priorityQueue.length) {
+      var id = priorityQueue.shift();
+      delete queuedPriorityIds[id];
+
+      var announcement = activeAnnouncements.filter(function (item) {
+        return String(item.Announcement_ID) === id &&
+          isHighPriority(item) &&
+          isActive(item);
+      })[0];
+
+      if (!announcement ||
+          readIds(seenPriorityKey).indexOf(id) !== -1) {
+        continue;
+      }
+
+      activePriorityId = id;
+      break;
+    }
+
+    if (!activePriorityId) return;
+
+    var currentId = activePriorityId;
+    var activeAnnouncement = activeAnnouncements.filter(function (item) {
+      return String(item.Announcement_ID) === currentId;
     })[0];
-
-    if (!announcement) return;
-
-    var id = String(announcement.Announcement_ID);
-    seen.push(id);
-    shownPriorityIds[id] = true;
-    saveIds(seenPriorityKey, seen);
+    if (!activeAnnouncement) {
+      activePriorityId = "";
+      showPriorityPreview();
+      return;
+    }
 
     elements.preview.classList.toggle(
       "is-urgent",
-      String(announcement.Priority).toLowerCase() === "urgent"
+      String(activeAnnouncement.Priority).toLowerCase() === "urgent"
     );
     elements.preview.classList.toggle(
       "is-high",
-      String(announcement.Priority).toLowerCase() === "high"
+      String(activeAnnouncement.Priority).toLowerCase() === "high"
     );
     var urgentPriority =
-      String(announcement.Priority).toLowerCase() === "urgent";
+      String(activeAnnouncement.Priority).toLowerCase() === "urgent";
     elements.preview.setAttribute("role", urgentPriority ? "alert" : "status");
     elements.preview.setAttribute(
       "aria-live",
       urgentPriority ? "assertive" : "polite"
     );
-    elements.preview.setAttribute("data-announcement-id", id);
+    elements.preview.setAttribute("data-announcement-id", currentId);
     elements.preview.setAttribute(
       "aria-label",
-      (announcement.Priority || "High") + " priority announcement"
+      (activeAnnouncement.Priority || "High") + " priority announcement"
     );
     elements.previewPriority.textContent =
-      String(announcement.Priority).toLowerCase() === "urgent"
+      String(activeAnnouncement.Priority).toLowerCase() === "urgent"
         ? "Urgent"
         : "High priority";
     elements.previewTitle.textContent =
-      announcement.Title || "Important church update";
+      activeAnnouncement.Title || "Important church update";
     window.TSWCContent.renderText(
       elements.previewDescription,
-      shortDescription(announcement.Description)
+      shortDescription(activeAnnouncement.Description)
     );
     elements.previewActions.replaceChildren();
 
-    var href = window.TSWCContent.safeLink(announcement.Button_URL);
+    var href = window.TSWCContent.safeLink(activeAnnouncement.Button_URL);
 
-    if (href && announcement.Button_Text) {
+    if (href && activeAnnouncement.Button_Text) {
       var action = window.TSWCContent.element(
         "a",
         "content-button",
-        announcement.Button_Text
+        activeAnnouncement.Button_Text
       );
       action.href = href;
       action.setAttribute("data-activity-type", "announcement_action");
-      action.setAttribute("data-activity-details", id);
+      action.setAttribute("data-activity-details", currentId);
 
       try {
         if (new URL(href, window.location.href).origin !==
@@ -673,20 +758,25 @@
       }
 
       action.addEventListener("click", function () {
-        dismissPriorityPreview(false);
+        finishPriorityPreview(currentId, true);
       });
 
       elements.previewActions.appendChild(action);
     }
 
     elements.preview.hidden = false;
-    trackActivity("announcement_open", id);
+    trackActivity("announcement_open", currentId);
+    priorityPreviewTimer = window.setTimeout(function () {
+      finishPriorityPreview(currentId, true);
+    }, priorityPreviewDurationMs);
   }
 
   function closePriorityPreview() {
-    var id = elements.preview.getAttribute("data-announcement-id");
-    if (id) trackActivity("announcement_dismiss", id);
-    dismissPriorityPreview(true);
+    var id = activePriorityId;
+    if (!id) return;
+
+    trackActivity("announcement_dismiss", id);
+    finishPriorityPreview(id, true);
   }
 
   function init() {
@@ -759,20 +849,10 @@
 
           saveIds(readKey, read);
 
-          var previewId = elements.preview.getAttribute("data-announcement-id");
-          var previewAnnouncement = activeAnnouncements.filter(function (item) {
-            return String(item.Announcement_ID) === previewId;
-          })[0];
-          if (previewId && (!previewAnnouncement ||
-              !isHighPriority(previewAnnouncement) ||
-              !isActive(previewAnnouncement))) {
-            dismissPriorityPreview(false);
-          }
-
           renderAnnouncements();
           updateBadge();
           hasLoadedAnnouncements = true;
-          showPriorityPreview();
+          reconcilePriorityAnnouncements();
         })
         .catch(function (error) {
           if (!hasLoadedAnnouncements) {
