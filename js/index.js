@@ -1,3 +1,11 @@
+  const heroVideo =
+    document.querySelector(".hero-video");
+
+  if (heroVideo) {
+    heroVideo.defaultPlaybackRate = 0.85;
+    heroVideo.playbackRate = 0.85;
+  }
+
   /* =========================================
      MOBILE MENU
   ========================================= */
@@ -778,7 +786,7 @@ document.addEventListener(
   const testimonials = [
 
     {
-      name: "Member Name One",
+      name: "Grace Adeyemi",
       location: "Member · Location",
       image: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1000&q=85",
       alt: "A diverse group of friends smiling together outdoors",
@@ -787,7 +795,7 @@ document.addEventListener(
     },
 
     {
-      name: "Member Name Two",
+      name: "Daniel Okafor",
       location: "Member · Location",
       image: "https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1000&q=85",
       alt: "Worshippers raising their hands during a church gathering",
@@ -796,7 +804,7 @@ document.addEventListener(
     },
 
     {
-      name: "Member Name Three",
+      name: "Esther Adebayo",
       location: "Member · Location",
       image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=85",
       alt: "Friends standing together with their arms around one another",
