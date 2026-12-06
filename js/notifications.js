@@ -6,6 +6,7 @@
 
   var readKey = "tswc-read-announcements-v1";
   var seenPriorityKey = "tswc-dismissed-priority-announcements-v2";
+  var bellPositionKey = "tswc-notification-bell-top-v1";
   var pollIntervalMs = 120000;
   var priorityPreviewDurationMs = 120000;
 
@@ -779,11 +780,159 @@
     finishPriorityPreview(id, true);
   }
 
+  function isMobileBellMode() {
+    if (window.matchMedia) {
+      return window.matchMedia(
+        "(max-width: 600px) and (pointer: coarse)"
+      ).matches;
+    }
+
+    return window.innerWidth <= 600 &&
+      (navigator.maxTouchPoints > 0 || "ontouchstart" in window);
+  }
+
+  function bellViewportHeight() {
+    return window.innerHeight ||
+      document.documentElement.clientHeight ||
+      elements.button.getBoundingClientRect().bottom;
+  }
+
+  function boundedBellTop(top) {
+    var buttonHeight = elements.button.getBoundingClientRect().height;
+    var maxTop = Math.max(8, bellViewportHeight() - buttonHeight - 8);
+    return Math.max(8, Math.min(maxTop, top));
+  }
+
+  function setBellTop(top, persist) {
+    var boundedTop = boundedBellTop(top);
+    var buttonHeight = elements.button.getBoundingClientRect().height;
+    elements.root.style.bottom =
+      Math.max(0, bellViewportHeight() - buttonHeight - boundedTop) + "px";
+
+    if (persist) {
+      try {
+        window.localStorage.setItem(bellPositionKey, String(boundedTop));
+      } catch (error) {
+        // Keep the position for this page even when storage is unavailable.
+      }
+    }
+
+    return boundedTop;
+  }
+
+  function restoreBellPosition() {
+    if (!isMobileBellMode()) {
+      elements.root.style.removeProperty("bottom");
+      return;
+    }
+
+    try {
+      var storedTop = window.localStorage.getItem(bellPositionKey);
+      var savedTop = Number(storedTop);
+      if (storedTop !== null && storedTop.trim() && isFinite(savedTop)) {
+        setBellTop(savedTop, false);
+      }
+    } catch (error) {
+      // The default CSS position remains available without localStorage.
+    }
+  }
+
+  function enableMobileBellDragging() {
+    var gesture = null;
+    var suppressNextClick = false;
+    var movementThreshold = 8;
+
+    elements.button.addEventListener("pointerdown", function (event) {
+      if (!isMobileBellMode() || !event.isPrimary ||
+          (event.pointerType === "mouse" && event.button !== 0)) {
+        return;
+      }
+
+      gesture = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        startTop: elements.button.getBoundingClientRect().top,
+        lastTop: elements.button.getBoundingClientRect().top,
+        recognized: false,
+        movedUp: false
+      };
+
+      if (elements.button.setPointerCapture) {
+        elements.button.setPointerCapture(gesture.pointerId);
+      }
+    });
+
+    elements.button.addEventListener("pointermove", function (event) {
+      if (!gesture || event.pointerId !== gesture.pointerId) return;
+
+      var deltaX = event.clientX - gesture.startX;
+      var deltaY = event.clientY - gesture.startY;
+      if (!gesture.recognized &&
+          Math.max(Math.abs(deltaX), Math.abs(deltaY)) < movementThreshold) {
+        return;
+      }
+
+      if (!gesture.recognized) {
+        gesture.recognized = true;
+        suppressNextClick = true;
+        if (elements.button.setPointerCapture) {
+          elements.button.setPointerCapture(gesture.pointerId);
+        }
+      }
+
+      if (event.cancelable) event.preventDefault();
+
+      if (Math.abs(deltaY) >= Math.abs(deltaX) && deltaY < 0) {
+        gesture.movedUp = true;
+        gesture.lastTop = setBellTop(gesture.startTop + deltaY, false);
+      }
+    });
+
+    function finishGesture(event) {
+      if (!gesture || (event && event.pointerId !== gesture.pointerId)) return;
+
+      if (gesture.recognized && gesture.movedUp) {
+        setBellTop(gesture.lastTop, true);
+      }
+
+      if (gesture.recognized && elements.button.releasePointerCapture &&
+          elements.button.hasPointerCapture &&
+          elements.button.hasPointerCapture(gesture.pointerId)) {
+        elements.button.releasePointerCapture(gesture.pointerId);
+      }
+
+      if (gesture.recognized) {
+        window.setTimeout(function () {
+          suppressNextClick = false;
+        }, 0);
+      }
+
+      gesture = null;
+    }
+
+    elements.button.addEventListener("pointerup", finishGesture);
+    elements.button.addEventListener("pointercancel", finishGesture);
+    elements.button.addEventListener("lostpointercapture", finishGesture);
+    elements.button.addEventListener("click", function (event) {
+      if (!suppressNextClick) return;
+
+      suppressNextClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }, true);
+
+    window.addEventListener("resize", restoreBellPosition);
+    restoreBellPosition();
+  }
+
   function init() {
     addDevotionalLinks();
 
     elements = makePanel();
     read = readIds(readKey);
+
+    enableMobileBellDragging();
 
     elements.button.addEventListener("click", function () {
       if (elements.panel.hidden) {

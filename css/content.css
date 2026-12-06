@@ -1867,6 +1867,12 @@
   }
 }
 
+@media (max-width: 600px) and (pointer: coarse) {
+  .announcement-trigger {
+    touch-action: none;
+  }
+}
+
 @media (max-width: 760px) {
   .announcement-preview {
     right: 0;
