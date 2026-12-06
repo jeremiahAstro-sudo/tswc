@@ -1,41 +1,3 @@
-
-
-  /*
-     VIDDLER VIDEO
-     ================================
-
-     Video ID: 17570
-
-     Requested settings:
-     - Autoplay
-     - Loop
-     - Muted
-     - No controls
-  */
-
-  new ViddlerEmbed({
-    element:
-      document.getElementById(
-        "viddler-embed-17570"
-      ),
-
-    videoId: 17570,
-
-    aspectRatio: "16:9",
-
-    autoplay: true,
-
-    loop: true,
-
-    muted: true,
-
-    controls: false,
-
-    colorScheme: "default"
-  });
-
-
-
   /* =========================================
      MOBILE MENU
   ========================================= */
@@ -818,7 +780,8 @@ document.addEventListener(
     {
       name: "Member Name One",
       location: "Member · Location",
-      image: "https://yourimageshare.com/ib/o5GYZKwsTJ.webp",
+      image: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1000&q=85",
+      alt: "A diverse group of friends smiling together outdoors",
       quote:
         "The Still Waters Church has become more than a place we attend. It has become a place where faith grows, relationships are built, and we are continually reminded of God's love."
     },
@@ -826,7 +789,8 @@ document.addEventListener(
     {
       name: "Member Name Two",
       location: "Member · Location",
-      image: "https://yourimageshare.com/ib/iGJllEr7PW.webp",
+      image: "https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1000&q=85",
+      alt: "Worshippers raising their hands during a church gathering",
       quote:
         "From the very first time I walked through the doors, I felt welcomed. I have found a community that encourages me, challenges me, and continues to help me grow in my walk with God."
     },
@@ -834,7 +798,8 @@ document.addEventListener(
     {
       name: "Member Name Three",
       location: "Member · Location",
-      image: "https://yourimageshare.com/ib/yiqfWHXtbk.webp",
+      image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=85",
+      alt: "Friends standing together with their arms around one another",
       quote:
         "The Still Waters Church has reminded me that church is not simply somewhere you go. It is a family where people can grow together, serve together, and experience the peace of God together."
     }
@@ -1006,7 +971,7 @@ document.addEventListener(
             item.image;
 
           image.alt =
-            item.name;
+            item.alt;
 
           const indicatorButtons =
             indicators.querySelectorAll(

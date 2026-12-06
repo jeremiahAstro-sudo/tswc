@@ -19,19 +19,23 @@
 
 
   <!-- =======================================
-       VIDDLER BACKGROUND VIDEO
+       HERO BACKGROUND VIDEO
   ======================================== -->
 
   <div class="hero-background">
 
-    <div
-      id="viddler-embed-17570"
-      style="
-        width: 100%;
-        max-width: none;
-        height: 100%;
-      "
-    ></div>
+    <video
+      class="hero-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-hidden="true"
+      tabindex="-1"
+    >
+      <source src="tswc-images/hero%20video.mp4" type="video/mp4">
+    </video>
 
     <div class="hero-overlay"></div>
 
@@ -921,7 +925,7 @@
       <div class="tswc-pastor-image-wrap">
 
         <img
-          src="https://i.yourimageshare.com/nP3IEtY6hK.webp?response-content-type=image%2Fwebp&response-content-disposition=inline%3B%20filename%3D%22nP3IEtY6hK.webp%22&response-cache-control=public%2C%20max-age%3D31536000%2C%20immutable&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=0034f8db1d224640000000004%2F20260905%2Feu-central%2Fs3%2Faws4_request&X-Amz-Date=20260905T185611Z&X-Amz-SignedHeaders=host&X-Amz-Expires=600&X-Amz-Signature=ea5d09195a6784acf0dc1311089045c273da302703d33610cd3ade5c21dbba5f"
+          src="tswc-images/pastor%20img.jpeg"
           alt="Pastor Julius Olutokun"
           class="tswc-pastor-image"
         >
@@ -1111,8 +1115,8 @@
 
             <img
               id="tswc-testimonial-image"
-              src="https://yourimageshare.com/ib/o5GYZKwsTJ.webp"
-              alt="Church member testimonial"
+              src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+              alt="A diverse group of friends smiling together outdoors"
             >
 
             <div
@@ -1956,9 +1960,7 @@
 
 </footer>
 
-  <!-- Header behavior and Viddler embed -->
-<script src="https://viddler.com/embed/viddler-view.js"></script>
-
+  <!-- Header behavior -->
   <script src="js/api.js"></script>
   <script src="js/activity-logger.js"></script>
   <script src="js/content-utils.js"></script>
