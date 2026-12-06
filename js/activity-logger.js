@@ -11,8 +11,10 @@
   var pageStartedAt = Date.now();
   var queue = [];
   var sending = false;
-  var warnedAboutFailure = false;
+  var reportedFailure = false;
   var pageExitTracked = false;
+  var retryDelayMs = 15000;
+  var nextRetryAt = 0;
 
   function readStorage(storageName, key) {
     try {
@@ -197,7 +199,7 @@
   }
 
   function flush() {
-    if (sending || !queue.length) return;
+    if (sending || !queue.length || Date.now() < nextRetryAt) return;
     sending = true;
 
     var batch = queue.splice(0, 20);
@@ -207,16 +209,6 @@
       sessionId: session.id,
       events: batch
     });
-    var blob = new Blob([body], {
-      type: "text/plain;charset=UTF-8"
-    });
-
-    if (navigator.sendBeacon && navigator.sendBeacon(window.TSWC_API_URL, blob)) {
-      sending = false;
-      if (queue.length) window.setTimeout(flush, 0);
-      return;
-    }
-
     fetch(window.TSWC_API_URL, {
       method: "POST",
       mode: "cors",
@@ -240,13 +232,18 @@
         );
       }
       sending = false;
+      reportedFailure = false;
+      retryDelayMs = 15000;
+      nextRetryAt = 0;
       if (queue.length) window.setTimeout(flush, 0);
     }).catch(function (error) {
       queue = batch.concat(queue).slice(-100);
       sending = false;
-      if (!warnedAboutFailure) {
-        console.warn("Website activity logging is temporarily unavailable.", error);
-        warnedAboutFailure = true;
+      nextRetryAt = Date.now() + retryDelayMs;
+      retryDelayMs = Math.min(retryDelayMs * 2, 300000);
+      if (!reportedFailure) {
+        console.error("Website activity logging failed; events will be retried.", error);
+        reportedFailure = true;
       }
     });
   }
