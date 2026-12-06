@@ -6,7 +6,9 @@
 
   var readKey = "tswc-read-announcements-v1";
   var seenPriorityKey = "tswc-dismissed-priority-announcements-v2";
-  var bellPositionKey = "tswc-notification-bell-top-v1";
+  var bellOffsetKey = "tswc-notification-bell-offset-v1";
+  var maxBellOffset = 40;
+  var bellVerticalOffset = 0;
   var pollIntervalMs = 120000;
   var priorityPreviewDurationMs = 120000;
 
@@ -791,83 +793,54 @@
       (navigator.maxTouchPoints > 0 || "ontouchstart" in window);
   }
 
-  function bellViewportHeight() {
-    return window.innerHeight ||
-      document.documentElement.clientHeight ||
-      elements.button.getBoundingClientRect().bottom;
+  function boundedBellOffset(offset) {
+    return Math.max(-maxBellOffset, Math.min(maxBellOffset, offset));
   }
 
-  function bellTopBounds() {
-    var buttonHeight = elements.button.getBoundingClientRect().height;
-    var viewportHeight = bellViewportHeight();
-    var maxTop = Math.max(8, viewportHeight - buttonHeight - 8);
-    var navigation = document.querySelector(
-      ".hero-nav, .content-site-header"
-    );
-    var navigationBottom = navigation
-      ? Math.max(0, navigation.getBoundingClientRect().bottom)
-      : 0;
-    var mobileNavigation = document.querySelector(".mobile-nav.active");
-
-    if (mobileNavigation) {
-      navigationBottom = Math.max(
-        navigationBottom,
-        mobileNavigation.getBoundingClientRect().bottom
-      );
-    }
-
-    var minTop = Math.max(80, navigationBottom + 12);
-    minTop = Math.min(minTop, maxTop);
-
-    return {
-      min: minTop,
-      max: maxTop
-    };
-  }
-
-  function boundedBellTop(top) {
-    var bounds = bellTopBounds();
-    return Math.max(bounds.min, Math.min(bounds.max, top));
-  }
-
-  function setBellTop(top, persist) {
-    var boundedTop = boundedBellTop(top);
-    var buttonHeight = elements.button.getBoundingClientRect().height;
-    elements.root.style.bottom =
-      Math.max(0, bellViewportHeight() - buttonHeight - boundedTop) + "px";
+  function setBellOffset(offset, persist) {
+    bellVerticalOffset = boundedBellOffset(offset);
+    elements.root.style.transform =
+      "translateY(" + bellVerticalOffset + "px)";
 
     if (persist) {
       try {
-        window.localStorage.setItem(bellPositionKey, String(boundedTop));
+        window.localStorage.setItem(
+          bellOffsetKey,
+          String(bellVerticalOffset)
+        );
       } catch (error) {
         // Keep the position for this page even when storage is unavailable.
       }
     }
 
-    return boundedTop;
+    return bellVerticalOffset;
   }
 
   function restoreBellPosition() {
     if (!isMobileBellMode()) {
-      elements.root.style.removeProperty("bottom");
+      elements.root.style.removeProperty("transform");
+      bellVerticalOffset = 0;
       return;
     }
 
     try {
-      var storedTop = window.localStorage.getItem(bellPositionKey);
-      var savedTop = Number(storedTop);
-      if (storedTop !== null && storedTop.trim() && isFinite(savedTop)) {
-        setBellTop(savedTop, false);
+      var storedOffset = window.localStorage.getItem(bellOffsetKey);
+      var savedOffset = Number(storedOffset);
+      if (storedOffset !== null && storedOffset.trim() &&
+          isFinite(savedOffset)) {
+        setBellOffset(savedOffset, false);
+      } else {
+        setBellOffset(0, false);
       }
     } catch (error) {
-      // The default CSS position remains available without localStorage.
+      setBellOffset(0, false);
     }
   }
 
   function enableMobileBellDragging() {
     var gesture = null;
     var suppressNextClick = false;
-    var movementThreshold = 8;
+    var movementThreshold = 6;
 
     elements.button.addEventListener("pointerdown", function (event) {
       if (!isMobileBellMode() || !event.isPrimary ||
@@ -877,11 +850,9 @@
 
       gesture = {
         pointerId: event.pointerId,
-        startX: event.clientX,
         startY: event.clientY,
-        startTop: elements.button.getBoundingClientRect().top,
-        lastTop: elements.button.getBoundingClientRect().top,
-        axis: null,
+        startOffset: bellVerticalOffset,
+        lastOffset: bellVerticalOffset,
         recognized: false,
         movedVertically: false
       };
@@ -892,20 +863,18 @@
     });
 
     elements.button.addEventListener("pointermove", function (event) {
-      if (!gesture || event.pointerId !== gesture.pointerId) return;
+      if (!gesture || event.pointerId !== gesture.pointerId ||
+          !isMobileBellMode()) {
+        return;
+      }
 
-      var deltaX = event.clientX - gesture.startX;
       var deltaY = event.clientY - gesture.startY;
-      if (!gesture.recognized &&
-          Math.max(Math.abs(deltaX), Math.abs(deltaY)) < movementThreshold) {
+      if (!gesture.recognized && Math.abs(deltaY) < movementThreshold) {
         return;
       }
 
       if (!gesture.recognized) {
         gesture.recognized = true;
-        gesture.axis = Math.abs(deltaY) > Math.abs(deltaX)
-          ? "vertical"
-          : "horizontal";
         suppressNextClick = true;
         if (elements.button.setPointerCapture) {
           elements.button.setPointerCapture(gesture.pointerId);
@@ -914,32 +883,35 @@
 
       if (event.cancelable) event.preventDefault();
 
-      if (gesture.axis === "vertical") {
-        gesture.movedVertically = true;
-        gesture.lastTop = setBellTop(gesture.startTop + deltaY, false);
-      }
+      gesture.movedVertically = true;
+      gesture.lastOffset = setBellOffset(
+        gesture.startOffset + deltaY,
+        false
+      );
     });
 
     function finishGesture(event) {
       if (!gesture || (event && event.pointerId !== gesture.pointerId)) return;
 
-      if (gesture.recognized && gesture.movedVertically) {
-        setBellTop(gesture.lastTop, true);
+      var finishedGesture = gesture;
+      gesture = null;
+
+      if (isMobileBellMode() && finishedGesture.movedVertically) {
+        setBellOffset(finishedGesture.lastOffset, true);
       }
 
-      if (gesture.recognized && elements.button.releasePointerCapture &&
+      if (finishedGesture.recognized &&
+          elements.button.releasePointerCapture &&
           elements.button.hasPointerCapture &&
-          elements.button.hasPointerCapture(gesture.pointerId)) {
-        elements.button.releasePointerCapture(gesture.pointerId);
+          elements.button.hasPointerCapture(finishedGesture.pointerId)) {
+        elements.button.releasePointerCapture(finishedGesture.pointerId);
       }
 
-      if (gesture.recognized) {
+      if (finishedGesture.recognized) {
         window.setTimeout(function () {
           suppressNextClick = false;
         }, 0);
       }
-
-      gesture = null;
     }
 
     elements.button.addEventListener("pointerup", finishGesture);
